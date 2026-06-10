@@ -1,0 +1,243 @@
+// prisma/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  emailVerified DateTime?
+  password      String?
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  savedColleges    SavedCollege[]
+  savedComparisons SavedComparison[]
+  reviews          Review[]
+
+  @@map("users")
+}
+
+model College {
+  id          String  @id @default(cuid())
+  name        String
+  slug        String  @unique
+  shortName   String?
+  logo        String?
+  coverImage  String?
+  description String?
+
+  // Location
+  city        String
+  state       String
+  country     String  @default("India")
+  address     String?
+  pincode     String?
+
+  // Classification
+  type        CollegeType  @default(PRIVATE)
+  category    CollegeCategory
+  established Int?
+  affiliation String?
+
+  // Key metrics (denormalized for fast listing)
+  totalFees         Int?     // annual fees in INR
+  avgPackage        Int?     // average placement package in LPA * 100000
+  highestPackage    Int?
+  acceptanceRate    Float?
+  ranking           Int?
+  naacGrade         String?
+  nbaAccredited     Boolean  @default(false)
+
+  // Aggregate ratings (recomputed from reviews)
+  overallRating     Float?
+  facultyRating     Float?
+  infrastructureRating Float?
+  placementRating   Float?
+  reviewCount       Int      @default(0)
+
+  // Contact
+  website     String?
+  phone       String?
+  email       String?
+
+  // Search
+  searchVector String? // for full-text search
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  courses          Course[]
+  placementStats   PlacementStat[]
+  reviews          Review[]
+  savedBy          SavedCollege[]
+  comparisonsA     SavedComparison[] @relation("CollegeA")
+  comparisonsB     SavedComparison[] @relation("CollegeB")
+  comparisonsC     SavedComparison[] @relation("CollegeC")
+  highlights       CollegeHighlight[]
+  facilities       CollegeFacility[]
+
+  @@index([city])
+  @@index([state])
+  @@index([type])
+  @@index([category])
+  @@index([ranking])
+  @@index([overallRating])
+  @@map("colleges")
+}
+
+model Course {
+  id           String @id @default(cuid())
+  collegeId    String
+  college      College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+
+  name         String
+  degree       String  // B.Tech, MBA, BBA, etc.
+  duration     Int     // in years
+  totalSeats   Int?
+  fees         Int?    // total course fees in INR
+  cutoffRank   Int?    // JEE/CAT rank cutoff
+  eligibility  String?
+
+  createdAt    DateTime @default(now())
+
+  @@index([collegeId])
+  @@map("courses")
+}
+
+model PlacementStat {
+  id              String  @id @default(cuid())
+  collegeId       String
+  college         College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+
+  year            Int
+  avgPackage      Int     // in LPA * 100000 (stored as paise equivalent for int math)
+  highestPackage  Int?
+  medianPackage   Int?
+  placementRate   Float   // 0-100
+  totalStudents   Int?
+  placed          Int?
+  topRecruiters   String[] // array of company names
+
+  createdAt       DateTime @default(now())
+
+  @@unique([collegeId, year])
+  @@index([collegeId])
+  @@map("placement_stats")
+}
+
+model Review {
+  id          String  @id @default(cuid())
+  collegeId   String
+  college     College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  userId      String
+  user        User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  batch       Int?    // graduation year
+  program     String? // e.g. "B.Tech CSE"
+
+  overallRating        Float
+  facultyRating        Float?
+  infrastructureRating Float?
+  placementRating      Float?
+
+  title       String?
+  body        String
+  pros        String?
+  cons        String?
+
+  verified    Boolean  @default(false)
+  helpful     Int      @default(0)
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([collegeId, userId])
+  @@index([collegeId])
+  @@index([userId])
+  @@map("reviews")
+}
+
+model SavedCollege {
+  id        String  @id @default(cuid())
+  userId    String
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  collegeId String
+  college   College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, collegeId])
+  @@index([userId])
+  @@map("saved_colleges")
+}
+
+model SavedComparison {
+  id        String  @id @default(cuid())
+  userId    String
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  title     String?
+  collegeAId String
+  collegeBId String
+  collegeCId String?
+
+  collegeA  College @relation("CollegeA", fields: [collegeAId], references: [id])
+  collegeB  College @relation("CollegeB", fields: [collegeBId], references: [id])
+  collegeC  College? @relation("CollegeC", fields: [collegeCId], references: [id])
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@map("saved_comparisons")
+}
+
+model CollegeHighlight {
+  id        String  @id @default(cuid())
+  collegeId String
+  college   College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  label     String
+  value     String
+  icon      String?
+  order     Int     @default(0)
+
+  @@index([collegeId])
+  @@map("college_highlights")
+}
+
+model CollegeFacility {
+  id        String  @id @default(cuid())
+  collegeId String
+  college   College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  name      String
+  available Boolean @default(true)
+
+  @@index([collegeId])
+  @@map("college_facilities")
+}
+
+enum CollegeType {
+  GOVERNMENT
+  PRIVATE
+  DEEMED
+  AUTONOMOUS
+}
+
+enum CollegeCategory {
+  ENGINEERING
+  MANAGEMENT
+  MEDICAL
+  LAW
+  ARTS
+  SCIENCE
+  COMMERCE
+  DESIGN
+  PHARMACY
+  HOTEL_MANAGEMENT
+}
