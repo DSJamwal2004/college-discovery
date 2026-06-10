@@ -1,16 +1,9 @@
 // src/app/layout.tsx
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import { SessionProvider } from "@/components/auth/SessionProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import "@/styles/globals.css";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: {
@@ -19,7 +12,14 @@ export const metadata: Metadata = {
   },
   description:
     "Find, compare, and save India's top colleges. Get placements data, fees, ratings, and courses — all in one place.",
-  keywords: ["college discovery", "India colleges", "IIT", "IIM", "engineering colleges", "MBA colleges"],
+  keywords: [
+    "college discovery",
+    "India colleges",
+    "IIT",
+    "IIM",
+    "engineering colleges",
+    "MBA colleges",
+  ],
 };
 
 export default function RootLayout({
@@ -28,7 +28,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en">
       <body className="min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased">
         <SessionProvider>
           <Navbar />

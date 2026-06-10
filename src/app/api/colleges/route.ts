@@ -4,6 +4,7 @@ import { db } from "@/lib/db";
 import { collegeSearchSchema } from "@/lib/validators";
 import type { Prisma } from "@prisma/client";
 
+export const dynamic = "force-dynamic";
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);

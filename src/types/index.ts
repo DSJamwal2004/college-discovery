@@ -36,6 +36,7 @@ export type CollegeListItem = Pick<
   | "overallRating"
   | "totalFees"
   | "avgPackage"
+  | "highestPackage"
   | "reviewCount"
   | "naacGrade"
   | "established"

@@ -1,13 +1,13 @@
 // src/app/compare/page.tsx
 "use client";
 
-import { useState, useEffect } from "react";
+import { Suspense, useState, useEffect } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
 import {
   GitCompare, Plus, X, CheckCircle, XCircle, Star,
-  TrendingUp, BookOpen, Award, MapPin, Bookmark, Loader2,
+  TrendingUp, BookOpen, Award, MapPin, Bookmark,
 } from "lucide-react";
 import { Button, Badge, StarRating, EmptyState, Spinner } from "@/components/ui";
 import {
@@ -16,7 +16,8 @@ import {
 } from "@/lib/utils";
 import type { CompareCollegeData } from "@/types";
 
-export default function ComparePage() {
+// ── Inner component that uses useSearchParams ─────────────────────────────────
+function CompareContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const { data: session } = useSession();
@@ -70,7 +71,7 @@ export default function ComparePage() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <>
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div>
@@ -272,11 +273,29 @@ export default function ComparePage() {
           )}
         </div>
       )}
+    </>
+  );
+}
+
+// ── Page shell — statically renderable ───────────────────────────────────────
+export default function ComparePage() {
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      {/* Suspense boundary isolates useSearchParams */}
+      <Suspense
+        fallback={
+          <div className="flex items-center justify-center py-20">
+            <Spinner className="w-8 h-8 text-navy-700" />
+          </div>
+        }
+      >
+        <CompareContent />
+      </Suspense>
     </div>
   );
 }
 
-// ─── Sub-components ───────────────────────────────────────────────────────────
+// ─── Sub-components (unchanged) ───────────────────────────────────────────────
 
 function CompareSection({
   title,
@@ -315,7 +334,6 @@ function CompareRow({
 }) {
   const count = values.length;
 
-  // Determine best value index
   let bestIdx = -1;
   if (highlight && numValues) {
     const valid = numValues
