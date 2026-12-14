@@ -1,234 +1,174 @@
-// src/app/page.tsx
 import Link from "next/link";
-import { db } from "@/lib/db";
-import { CollegeCard } from "@/components/college/CollegeCard";
-import { Button } from "@/components/ui";
-import { Search, GitCompare, Bookmark, TrendingUp, Star, School } from "lucide-react";
-import type { CollegeListItem } from "@/types";
+import { ArrowRight } from "lucide-react";
+import { SearchBox } from "@/components/SearchBox";
+import { ButtonLink, NirfMark } from "@/components/ui";
+import { platformStats, topRanked } from "@/server/services/colleges";
+import { listCourses } from "@/server/services/catalog";
+import { STREAM_LABELS, type Stream } from "@/lib/taxonomy";
+import { inr } from "@/lib/format";
 
-async function getFeaturedColleges(): Promise<CollegeListItem[]> {
-  return db.college.findMany({
-    where: { ranking: { lte: 6 } },
-    orderBy: { ranking: "asc" },
-    take: 6,
-    select: {
-      id: true,
-      name: true,
-      slug: true,
-      shortName: true,
-      logo: true,
-      city: true,
-      state: true,
-      type: true,
-      category: true,
-      ranking: true,
-      overallRating: true,
-      totalFees: true,
-      avgPackage: true,
-      reviewCount: true,
-      naacGrade: true,
-      established: true,
-      acceptanceRate: true,
-      highestPackage: true,
-      description: true,
-    },
-  });
-}
+export const dynamic = "force-dynamic";
 
-async function getStats() {
-  const [totalColleges, totalReviews, statesCount] = await Promise.all([
-    db.college.count(),
-    db.review.count(),
-    db.college.groupBy({ by: ["state"] }).then((r) => r.length),
-  ]);
-  return { totalColleges, totalReviews, statesCount };
-}
-
-export default async function HomePage() {
-  const [featured, stats] = await Promise.all([
-    getFeaturedColleges(),
-    getStats(),
-  ]);
+export default async function Home() {
+  const [stats, engg, mgmt, courses] = await Promise.all([platformStats(), topRanked("Engineering", 5), topRanked("Management", 5), listCourses()]);
+  const year = engg[0]?.year ?? mgmt[0]?.year;
 
   return (
-    <div>
-      {/* Hero */}
-      <section className="bg-navy-950 text-white py-20 px-4 relative overflow-hidden">
-        {/* Subtle grid pattern */}
-        <div
-          className="absolute inset-0 opacity-5"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)",
-            backgroundSize: "40px 40px",
-          }}
-        />
-        <div className="max-w-4xl mx-auto text-center relative">
-          <div className="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/30 rounded-full px-4 py-1.5 mb-6">
-            <Star className="w-3.5 h-3.5 text-amber-400" />
-            <span className="text-amber-300 text-sm font-medium">
-              {stats.totalColleges}+ colleges across {stats.statesCount} states
-            </span>
+    <>
+      <section className="paper-grain border-b border-line">
+        <div className="container-page grid gap-10 py-16 sm:py-24 lg:grid-cols-[1.35fr_1fr] lg:items-end">
+          <div className="animate-rise">
+            <p className="eyebrow mb-4">Indian college discovery · sourced, not guessed</p>
+            <h1 className="text-[42px] leading-[1.02] sm:text-6xl">
+              Choose a college on <em className="font-normal text-pine-700">evidence</em>,<br className="hidden sm:block" /> not on hearsay.
+            </h1>
+            <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-ink-2">
+              Search programmes, fees, rankings and eligibility across Indian institutions. Every figure shows where it came from and whether it has been checked.
+            </p>
+            <div className="mt-8 max-w-2xl">
+              <SearchBox />
+            </div>
+            <div className="mt-4 flex flex-wrap gap-2 text-sm text-ink-3">
+              <span>Try:</span>
+              {[
+                ["Computer science in Tamil Nadu", "/discover?spec=computer+science&state=Tamil+Nadu"],
+                ["MBA via CAT", "/discover?exam=cat&stream=MANAGEMENT"],
+                ["Government engineering", "/discover?type=GOVERNMENT&stream=ENGINEERING"],
+              ].map(([label, href]) => (
+                <Link key={href} href={href} className="link">
+                  {label}
+                </Link>
+              ))}
+            </div>
           </div>
-
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6">
-            Find your perfect{" "}
-            <span className="text-amber-400">college</span>
-            <br />
-            with confidence
-          </h1>
-
-          <p className="text-slate-400 text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
-            Compare placements, fees, and ratings across India's top institutions.
-            Make an informed decision with real data, not guesswork.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link href="/colleges">
-              <Button size="lg" className="bg-amber-500 text-amber-950 hover:bg-amber-400 font-semibold w-full sm:w-auto">
-                <Search className="w-4 h-4" />
-                Explore Colleges
-              </Button>
-            </Link>
-            <Link href="/compare">
-              <Button
-                size="lg"
-                variant="outline"
-                className="border-white/20 text-white hover:bg-white/10 w-full sm:w-auto"
-              >
-                <GitCompare className="w-4 h-4" />
-                Compare Colleges
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Stats bar */}
-      <section className="bg-white border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
+          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line text-sm">
             {[
-              { label: "Colleges Listed", value: `${stats.totalColleges}+`, icon: School },
-              { label: "Student Reviews", value: `${stats.totalReviews}+`, icon: Star },
-              { label: "States Covered", value: `${stats.statesCount}+`, icon: TrendingUp },
-              { label: "Comparisons Made", value: "Daily", icon: GitCompare },
-            ].map((stat) => (
-              <div key={stat.label} className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-navy-50 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <stat.icon className="w-5 h-5 text-navy-700" />
-                </div>
-                <div>
-                  <div className="font-bold text-xl text-slate-900">{stat.value}</div>
-                  <div className="text-xs text-slate-500">{stat.label}</div>
-                </div>
+              [stats.colleges, "institutions"],
+              [stats.programs, "programmes"],
+              [stats.exams, "entrance exams"],
+              [stats.verifiedRankings, "verified NIRF ranks"],
+              [stats.verifiedRules, "verified eligibility rules"],
+              [stats.sources, "official sources cited"],
+            ].map(([n, label]) => (
+              <div key={label as string} className="bg-paper px-4 py-4">
+                <dt className="text-ink-3">{label}</dt>
+                <dd className="num mt-1 text-2xl text-ink">{n}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
 
-      {/* Features */}
-      <section className="py-16 px-4 bg-slate-50">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-3">
-              Everything you need to decide
+      <section className="container-page grid gap-10 py-16 md:grid-cols-3">
+        {[
+          ["01", "Find", "Filter by course, state, city, fees, entrance exam and institution type. Fuzzy search forgives typos.", "/discover"],
+          ["02", "Match", "Tell us your marks, exams, budget and preferences. Each suggestion explains its score and what is still unknown.", "/recommend"],
+          ["03", "Compare", "Put up to four institutions side by side, then shortlist them and track your applications.", "/compare"],
+        ].map(([n, title, text, href]) => (
+          <Link key={n} href={href} className="group block border-t border-ink pt-4">
+            <span className="num text-xs text-ink-3">{n}</span>
+            <h2 className="mt-2 flex items-center gap-2 text-2xl">
+              {title} <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" aria-hidden />
             </h2>
-            <p className="text-slate-600 max-w-xl mx-auto">
-              We aggregate placements, fees, ratings, and course data so you can compare apples to apples.
-            </p>
-          </div>
+            <p className="mt-2 text-sm leading-relaxed text-ink-3">{text}</p>
+          </Link>
+        ))}
+      </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[
-              {
-                icon: Search,
-                title: "Smart Search & Filters",
-                desc: "Filter by category, type, location, fees, and ratings. Find exactly what you're looking for in seconds.",
-                href: "/colleges",
-                cta: "Search now →",
-              },
-              {
-                icon: GitCompare,
-                title: "Side-by-Side Compare",
-                desc: "Compare up to 3 colleges on placements, fees, ratings, facilities, and courses — all in one view.",
-                href: "/compare",
-                cta: "Start comparing →",
-              },
-              {
-                icon: Bookmark,
-                title: "Save & Track",
-                desc: "Create an account to save colleges and comparisons. Keep your shortlist organized across sessions.",
-                href: "/register",
-                cta: "Create account →",
-              },
-            ].map((feature) => (
-              <Link
-                key={feature.title}
-                href={feature.href}
-                className="group bg-white border border-slate-200 rounded-xl p-6 hover:shadow-md transition-all hover:border-navy-200"
-              >
-                <div className="w-12 h-12 bg-navy-50 rounded-xl flex items-center justify-center mb-4 group-hover:bg-navy-100 transition-colors">
-                  <feature.icon className="w-6 h-6 text-navy-700" />
+      {engg.length || mgmt.length ? (
+        <section className="border-y border-line bg-paper-2/50">
+          <div className="container-page py-14">
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="eyebrow">Official ranking · NIRF {year}</p>
+                <h2 className="mt-1 text-3xl">Top of their category</h2>
+                <p className="mt-1 max-w-xl text-sm text-ink-3">
+                  From the Ministry of Education&apos;s National Institutional Ranking Framework. Engineering and management ranks are separate lists and cannot be compared with each other.
+                </p>
+              </div>
+              <a href="https://www.nirfindia.org/" target="_blank" rel="noopener noreferrer" className="text-sm link">
+                nirfindia.org
+              </a>
+            </div>
+            <div className="grid gap-8 md:grid-cols-2">
+              {[
+                ["Engineering", engg],
+                ["Management", mgmt],
+              ].map(([label, rows]) => (
+                <div key={label as string}>
+                  <p className="eyebrow mb-2">{label as string}</p>
+                  <ol className="divide-y divide-line border-y border-line">
+                    {(rows as typeof engg).map((r) => (
+                      <li key={r.id}>
+                        <Link href={`/colleges/${r.college.slug}`} className="flex items-baseline gap-4 py-3 hover:bg-paper-2">
+                          <span className="num w-8 text-right text-lg text-ink-3">{r.rank}</span>
+                          <span className="flex-1">
+                            <span className="font-medium">{r.college.name}</span>
+                            <span className="block text-xs text-ink-3">
+                              {r.college.city}, {r.college.state}
+                            </span>
+                          </span>
+                          <NirfMark rank={r.rank!} category={r.category} year={r.year} />
+                        </Link>
+                      </li>
+                    ))}
+                  </ol>
                 </div>
-                <h3 className="font-semibold text-slate-900 mb-2">{feature.title}</h3>
-                <p className="text-slate-600 text-sm leading-relaxed mb-4">{feature.desc}</p>
-                <span className="text-navy-700 text-sm font-medium group-hover:underline">
-                  {feature.cta}
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      <section className="container-page py-16">
+        <div className="mb-6 flex items-end justify-between">
+          <div>
+            <p className="eyebrow">Browse by course</p>
+            <h2 className="mt-1 text-3xl">What do you want to study?</h2>
+          </div>
+          <Link href="/courses" className="text-sm link">
+            All courses
+          </Link>
+        </div>
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {courses.slice(0, 9).map((c) => (
+            <li key={c.key}>
+              <Link href={`/courses/${encodeURIComponent(c.key)}`} className="flex h-full flex-col rounded-lg border border-line bg-white/50 p-4 transition-colors hover:border-ink-3">
+                <span className="eyebrow">{STREAM_LABELS[c.stream as Stream] ?? c.stream}</span>
+                <span className="mt-1 font-display text-lg">{c.label}</span>
+                <span className="mt-auto pt-3 text-xs text-ink-3">
+                  {c.colleges} colleges
+                  {c.minAnnual != null ? (
+                    <>
+                      {" "}
+                      · from <span className="num">{inr(c.minAnnual)}</span>/yr
+                    </>
+                  ) : null}
                 </span>
               </Link>
-            ))}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="container-page">
+        <div className="grid gap-6 rounded-xl border border-ink bg-ink p-8 text-paper md:grid-cols-[1.5fr_1fr] md:items-center">
+          <div>
+            <h2 className="text-3xl">Not sure where to start?</h2>
+            <p className="mt-2 max-w-lg text-paper/70">
+              Ask in plain words: &ldquo;B.Tech computer science in Maharashtra under 3 lakh a year&rdquo;. Answers come only from the database, with sources.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 md:justify-end">
+            <ButtonLink href="/assistant" variant="secondary" className="!bg-paper !text-ink">
+              Ask the assistant
+            </ButtonLink>
+            <ButtonLink href="/recommend" variant="ghost" className="!text-paper hover:!bg-paper/10">
+              Get matches
+            </ButtonLink>
           </div>
         </div>
       </section>
-
-      {/* Featured colleges */}
-      <section className="py-16 px-4">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex items-center justify-between mb-8">
-            <div>
-              <h2 className="text-2xl font-bold text-slate-900">Top Ranked Colleges</h2>
-              <p className="text-slate-500 text-sm mt-1">Based on NIRF rankings</p>
-            </div>
-            <Link href="/colleges">
-              <Button variant="outline" size="sm">
-                View all →
-              </Button>
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-            {featured.map((college) => (
-              <CollegeCard key={college.id} college={college} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA banner */}
-      <section className="py-16 px-4 bg-navy-900">
-        <div className="max-w-3xl mx-auto text-center">
-          <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">
-            Ready to find your dream college?
-          </h2>
-          <p className="text-slate-400 mb-8">
-            Join thousands of students who use AdmitIQ to make smarter admission decisions.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link href="/colleges">
-              <Button size="lg" className="bg-amber-500 text-amber-950 hover:bg-amber-400 font-semibold w-full sm:w-auto">
-                Browse Colleges
-              </Button>
-            </Link>
-            <Link href="/register">
-              <Button size="lg" variant="outline" className="border-white/20 text-white hover:bg-white/10 w-full sm:w-auto">
-                Create Free Account
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </section>
-    </div>
+    </>
   );
 }

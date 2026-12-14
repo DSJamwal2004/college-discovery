@@ -1,54 +1,25 @@
-/* src/styles/globals.css */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --font-inter: "Inter", system-ui, sans-serif;
-  }
-
-  * {
-    box-sizing: border-box;
-  }
-
-  html {
-    scroll-behavior: smooth;
-  }
-
-  body {
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-
-  /* Custom scrollbar */
-  ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-  }
-  ::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: #cbd5e1;
-    border-radius: 999px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #94a3b8;
-  }
+  html { color-scheme: light; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-paper text-ink font-sans antialiased; font-feature-settings: "ss01", "cv11"; }
+  ::selection { background: #D3E5DC; }
+  h1, h2, h3 { @apply font-display tracking-tight; font-optical-sizing: auto; }
+  :focus-visible { outline: 2px solid #205C46; outline-offset: 2px; border-radius: 4px; }
+  .num { @apply font-mono; font-variant-numeric: tabular-nums; }
 }
 
-@layer utilities {
-  .line-clamp-2 {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  .line-clamp-3 {
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+  .rule { @apply border-t border-line; }
+  .eyebrow { @apply font-mono text-[11px] uppercase tracking-[0.14em] text-ink-3; }
+  .link { @apply underline decoration-line underline-offset-4 hover:decoration-pine-600 hover:text-pine-700; }
+  .input { @apply w-full rounded-md border border-line bg-white/70 px-3 py-2 text-sm text-ink placeholder:text-ink-4 focus:border-pine-500 focus:outline-none focus:ring-2 focus:ring-pine-100; }
+  .paper-grain { background-image: radial-gradient(rgba(23,25,30,0.035) 1px, transparent 1px); background-size: 3px 3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }

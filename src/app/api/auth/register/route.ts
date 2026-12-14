@@ -1,51 +1,19 @@
-// src/app/api/auth/register/route.ts
-import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
+import { z } from "zod";
+import { ok, body, route, limit, clientIp, ApiError } from "@/server/http";
 import { db } from "@/lib/db";
-import { registerSchema } from "@/lib/validators";
 
-export async function POST(request: Request) {
-  try {
-    const body = await request.json();
-    const parsed = registerSchema.safeParse(body);
+const schema = z.object({
+  name: z.string().trim().min(2).max(80),
+  email: z.string().trim().toLowerCase().email().max(200),
+  password: z.string().min(8, "Use at least 8 characters").max(128),
+});
 
-    if (!parsed.success) {
-      return NextResponse.json(
-        { error: "Validation failed", details: parsed.error.flatten() },
-        { status: 400 }
-      );
-    }
-
-    const { name, email, password } = parsed.data;
-
-    const existing = await db.user.findUnique({
-      where: { email: email.toLowerCase() },
-    });
-
-    if (existing) {
-      return NextResponse.json(
-        { error: "An account with this email already exists" },
-        { status: 409 }
-      );
-    }
-
-    const hashedPassword = await bcrypt.hash(password, 12);
-
-    const user = await db.user.create({
-      data: {
-        name,
-        email: email.toLowerCase(),
-        password: hashedPassword,
-      },
-      select: { id: true, name: true, email: true },
-    });
-
-    return NextResponse.json(user, { status: 201 });
-  } catch (error) {
-    console.error("[REGISTER]", error);
-    return NextResponse.json(
-      { error: "Internal server error" },
-      { status: 500 }
-    );
-  }
-}
+export const POST = route("auth.register", async (req) => {
+  await limit(`register:${clientIp(req)}`, 5, 3600);
+  const { name, email, password } = await body(req, schema);
+  const existing = await db.user.findUnique({ where: { email }, select: { id: true } });
+  if (existing) throw new ApiError(409, "conflict", "This email cannot be used to create an account. If it is yours, sign in instead.");
+  const user = await db.user.create({ data: { name, email, password: await bcrypt.hash(password, 12) }, select: { id: true, name: true, email: true } });
+  return ok(user, { status: 201 });
+});

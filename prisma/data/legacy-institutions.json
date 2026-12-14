@@ -1,0 +1,1330 @@
+[
+ {
+  "slug": "iit-bombay",
+  "name": "Indian Institute of Technology Bombay",
+  "shortName": "IIT Bombay",
+  "description": "IIT Bombay is one of India's premier engineering institutions, known for cutting-edge research and exceptional placements. Founded in 1958, it consistently ranks among the top engineering colleges in Asia.",
+  "city": "Mumbai",
+  "state": "Maharashtra",
+  "type": "GOVERNMENT",
+  "category": "ENGINEERING",
+  "established": 1958,
+  "affiliation": "Autonomous (Institute of National Importance)",
+  "website": "https://www.iitb.ac.in",
+  "naacGrade": "A++",
+  "programs": [
+   {
+    "name": "Computer Science & Engineering",
+    "degree": "B.Tech",
+    "durationYears": 4,
+    "totalSeats": 130,
+    "totalFee": 1000000
+   },
+   {
+    "name": "Electrical Engineering",
+    "degree": "B.Tech",
+    "durationYears": 4,
+    "totalSeats": 80,
+    "totalFee": 1000000
+   },
+   {
+    "name": "Mechanical Engineering",
+    "degree": "B.Tech",
+    "durationYears": 4,
+    "totalSeats": 80,
+    "totalFee": 1000000
+   },
+   {
+    "name": "Computer Science",
+    "degree": "M.Tech",
+    "durationYears": 2,
+    "totalSeats": 50,
+    "totalFee": 500000
+   }
+  ],
+  "placements": [
+   {
+    "year": 2024,
+    "avgPackage": 2500000,
+    "highestPackage": 25000000,
+    "medianPackage": 2000000,
+    "placementRate": 97,
+    "totalStudents": 800,
+    "placed": 776,
+    "topRecruiters": [
+     "Google",
+     "Microsoft",
+     "Goldman Sachs",
+     "DE Shaw",
+     "Rubrik"
+    ]
+   },
+   {
+    "year": 2023,
+    "avgPackage": 2300000,
+    "highestPackage": 22000000,
+    "medianPackage": 1800000,
+    "placementRate": 96,
+    "totalStudents": 760,
+    "placed": 730,
+    "topRecruiters": [
+     "Google",
+     "Microsoft",
+     "McKinsey",
+     "Zomato",
+     "PhonePe"
+    ]
+   }
+  ],
+  "facilities": [
+   "Library",
+   "Sports Complex",
+   "Hostel",
+   "Hospital",
+   "Swimming Pool",
+   "Auditorium",
+   "Research Labs",
+   "Cafeteria",
+   "WiFi Campus",
+   "Gymnasium"
+  ]
+ },
+ {
+  "slug": "iit-delhi",
+  "name": "Indian Institute of Technology Delhi",
+  "shortName": "IIT Delhi",
+  "description": "IIT Delhi, established in 1961, is one of India's foremost institutions of national importance. Located in the heart of the capital, it offers exceptional academic programs and maintains strong industry connections.",
+  "city": "New Delhi",
+  "state": "Delhi",
+  "type": "GOVERNMENT",
+  "category": "ENGINEERING",
+  "established": 1961,
+  "affiliation": "Autonomous (Institute of National Importance)",
+  "website": "https://home.iitd.ac.in",
+  "naacGrade": "A++",
+  "programs": [
+   {
+    "name": "Computer Science & Engineering",
+    "degree": "B.Tech",
+    "durationYears": 4,
+    "totalSeats": 110,
+    "totalFee": 1000000
+   },
+   {
+    "name": "Electrical Engineering",
+    "degree": "B.Tech",
+    "durationYears": 4,
+    "totalSeats": 90,
+    "totalFee": 1000000
+   },
+   {
+    "name": "Aerospace Engineering",
+    "degree": "B.Tech",
+    "durationYears": 4,
+    "totalSeats": 40,
+    "totalFee": 1000000
+   }
+  ],
+  "placements": [
+   {
+    "year": 2024,
+    "avgPackage": 2400000,
+    "highestPackage": 30000000,
+    "medianPackage": 1900000,
+    "placementRate": 96,
+    "totalStudents": 750,
+    "placed": 720,
+    "topRecruiters": [
+     "Google",
+     "Microsoft",
+     "Boston Consulting Group",
+     "Qualcomm",
+     "Samsung"
+    ]
+   }
+  ],
+  "facilities": [
+   "Library",
+   "Sports Complex",
+   "Hostel",
+   "Hospital",
+   "Swimming Pool",
+   "Auditorium",
+   "Research Labs",
+   "Cafeteria",
+   "WiFi Campus",
+   "Gym"
+  ]
+ },
+ {
+  "slug": "bits-pilani",
+  "name": "BITS Pilani",
+  "shortName": "BITS Pilani",
+  "description": "Birla Institute of Technology and Science, Pilani is a leading private technical university in India. Famous for its practice school program and industry-academia integration, BITS graduates are among the most sought-after in the tech industry.",
+  "city": "Pilani",
+  "state": "Rajasthan",
+  "type": "DEEMED",
+  "category": "ENGINEERING",
+  "established": 1964,
+  "affiliation": "Deemed University",
+  "website": "https://www.bits-pilani.ac.in",
+  "naacGrade": "A",
+  "programs": [
+   {
+    "name": "Computer Science",
+    "degree": "B.E.",
+    "durationYears": 4,
+    "totalSeats": 120,
+    "totalFee": 2000000
+   },
+   {
+    "name": "Electronics & Instrumentation",
+    "degree": "B.E.",
+    "durationYears": 4,
+    "totalSeats": 80,
+    "totalFee": 2000000
+   },
+   {
+    "name": "Chemical Engineering",
+    "degree": "B.E.",
+    "durationYears": 4,
+    "totalSeats": 60,
+    "totalFee": 2000000
+   }
+  ],
+  "placements": [
+   {
+    "year": 2024,
+    "avgPackage": 1800000,
+    "highestPackage": 12000000,
+    "medianPackage": 1500000,
+    "placementRate": 92,
+    "totalStudents": 600,
+    "placed": 552,
+    "topRecruiters": [
+     "Google",
+     "Microsoft",
+     "Amazon",
+     "Flipkart",
+     "Uber"
+    ]
+   }
+  ],
+  "facilities": [
+   "Library",
+   "Sports Complex",
+   "Hostel",
+   "Medical Center",
+   "Swimming Pool",
+   "Auditorium",
+   "Labs",
+   "Cafeteria",
+   "WiFi Campus"
+  ]
+ },
+ {
+  "slug": "nit-trichy",
+  "name": "National Institute of Technology Trichy",
+  "shortName": "NIT Trichy",
+  "description": "NIT Trichy is consistently ranked among the top NITs and is known for its strong placement record. Located in Tamil Nadu, it offers excellent programs in engineering and technology.",
+  "city": "Tiruchirappalli",
+  "state": "Tamil Nadu",
+  "type": "GOVERNMENT",
+  "category": "ENGINEERING",
+  "established": 1964,
+  "affiliation": "Autonomous (National Institute of Technology)",
+  "website": "https://www.nitt.edu",
+  "naacGrade": "A+",
+  "programs": [
+   {
+    "name": "Computer Science & Engineering",
+    "degree": "B.Tech",
+    "durationYears": 4,
+    "totalSeats": 90,
+    "totalFee": 600000
+   },
+   {
+    "name": "Electronics & Communication",
+    "degree": "B.Tech",
+    "durationYears": 4,
+    "totalSeats": 90,
+    "totalFee": 600000
+   },
+   {
+    "name": "Civil Engineering",
+    "degree": "B.Tech",
+    "durationYears": 4,
+    "totalSeats": 60,
+    "totalFee": 600000
+   }
+  ],
+  "placements": [
+   {
+    "year": 2024,
+    "avgPackage": 1400000,
+    "highestPackage": 8000000,
+    "medianPackage": 1200000,
+    "placementRate": 88,
+    "totalStudents": 500,
+    "placed": 440,
+    "topRecruiters": [
+     "TCS",
+     "Infosys",
+     "Wipro",
+     "Amazon",
+     "Cognizant"
+    ]
+   }
+  ],
+  "facilities": [
+   "Library",
+   "Sports Complex",
+   "Hostel",
+   "Hospital",
+   "Swimming Pool",
+   "Auditorium",
+   "Labs",
+   "Cafeteria",
+   "WiFi Campus"
+  ]
+ },
+ {
+  "slug": "iim-ahmedabad",
+  "name": "Indian Institute of Management Ahmedabad",
+  "shortName": "IIM Ahmedabad",
+  "description": "IIM Ahmedabad is India's most prestigious business school, founded in 1961. It offers the highly competitive PGP (MBA equivalent) and is known for producing India's top business leaders and entrepreneurs.",
+  "city": "Ahmedabad",
+  "state": "Gujarat",
+  "type": "GOVERNMENT",
+  "category": "MANAGEMENT",
+  "established": 1961,
+  "affiliation": "Autonomous (Institute of National Importance)",
+  "website": "https://www.iima.ac.in",
+  "naacGrade": "A++",
+  "programs": [
+   {
+    "name": "Post Graduate Programme in Management",
+    "degree": "MBA",
+    "durationYears": 2,
+    "totalSeats": 400,
+    "totalFee": 2400000
+   },
+   {
+    "name": "Executive MBA",
+    "degree": "EMBA",
+    "durationYears": 1,
+    "totalSeats": 150,
+    "totalFee": 3200000
+   },
+   {
+    "name": "Fellow Programme in Management",
+    "degree": "PhD",
+    "durationYears": 4,
+    "totalSeats": 30,
+    "totalFee": 200000
+   }
+  ],
+  "placements": [
+   {
+    "year": 2024,
+    "avgPackage": 3500000,
+    "highestPackage": 100000000,
+    "medianPackage": 3000000,
+    "placementRate": 100,
+    "totalStudents": 400,
+    "placed": 400,
+    "topRecruiters": [
+     "McKinsey",
+     "BCG",
+     "Bain",
+     "Goldman Sachs",
+     "JP Morgan"
+    ]
+   }
+  ],
+  "facilities": [
+   "Library",
+   "Case Centre",
+   "Hostel",
+   "Sports Facility",
+   "Auditorium",
+   "Research Centre",
+   "Cafeteria",
+   "WiFi Campus",
+   "Placement Cell"
+  ]
+ },
+ {
+  "slug": "iim-bangalore",
+  "name": "Indian Institute of Management Bangalore",
+  "shortName": "IIM Bangalore",
+  "description": "IIM Bangalore is one of India's top management institutes, known for its entrepreneurship culture, international exposure, and strong ties to the Bangalore tech ecosystem.",
+  "city": "Bangalore",
+  "state": "Karnataka",
+  "type": "GOVERNMENT",
+  "category": "MANAGEMENT",
+  "established": 1973,
+  "affiliation": "Autonomous (Institute of National Importance)",
+  "website": "https://www.iimb.ac.in",
+  "naacGrade": "A++",
+  "programs": [
+   {
+    "name": "Post Graduate Programme in Management",
+    "degree": "MBA",
+    "durationYears": 2,
+    "totalSeats": 450,
+    "totalFee": 2300000
+   },
+   {
+    "name": "Post Graduate Programme in Enterprise Management",
+    "degree": "MBA",
+    "durationYears": 2,
+    "totalSeats": 100,
+    "totalFee": 2100000
+   }
+  ],
+  "placements": [
+   {
+    "year": 2024,
+    "avgPackage": 3300000,
+    "highestPackage": 90000000,
+    "medianPackage": 2800000,
+    "placementRate": 100,
+    "totalStudents": 450,
+    "placed": 450,
+    "topRecruiters": [
+     "McKinsey",
+     "Accenture Strategy",
+     "Amazon",
+     "Flipkart",
+     "PhonePe"
+    ]
+   }
+  ],
+  "facilities": [
+   "Library",
+   "Hostel",
+   "Sports Complex",
+   "Auditorium",
+   "Incubation Centre",
+   "Cafeteria",
+   "WiFi Campus",
+   "Gym",
+   "Medical Centre"
+  ]
+ },
+ {
+  "slug": "vit-vellore",
+  "name": "Vellore Institute of Technology",
+  "shortName": "VIT Vellore",
+  "description": "VIT University is a deemed university with a strong focus on engineering and technology. It is known for its excellent infrastructure, large campus, and consistent placement record.",
+  "city": "Vellore",
+  "state": "Tamil Nadu",
+  "type": "DEEMED",
+  "category": "ENGINEERING",
+  "established": 1984,
+  "affiliation": "Deemed University",
+  "website": "https://vit.ac.in",
+  "naacGrade": "A++",
+  "programs": [
+   {
+    "name": "Computer Science & Engineering",
+    "degree": "B.Tech",
+    "durationYears": 4,
+    "totalSeats": 800,
+    "totalFee": 800000
+   },
+   {
+    "name": "Electronics & Communication",
+    "degree": "B.Tech",
+    "durationYears": 4,
+    "totalSeats": 400,
+    "totalFee": 750000
+   },
+   {
+    "name": "Mechanical Engineering",
+    "degree": "B.Tech",
+    "durationYears": 4,
+    "totalSeats": 300,
+    "totalFee": 700000
+   },
+   {
+    "name": "Civil Engineering",
+    "degree": "B.Tech",
+    "durationYears": 4,
+    "totalSeats": 200,
+    "totalFee": 700000
+   }
+  ],
+  "placements": [
+   {
+    "year": 2024,
+    "avgPackage": 800000,
+    "highestPackage": 4400000,
+    "medianPackage": 650000,
+    "placementRate": 85,
+    "totalStudents": 3000,
+    "placed": 2550,
+    "topRecruiters": [
+     "TCS",
+     "Wipro",
+     "Infosys",
+     "Cognizant",
+     "Accenture"
+    ]
+   }
+  ],
+  "facilities": [
+   "Library",
+   "Sports Complex",
+   "Hostel",
+   "Hospital",
+   "Swimming Pool",
+   "Auditorium",
+   "Labs",
+   "Cafeteria",
+   "WiFi Campus",
+   "Food Court"
+  ]
+ },
+ {
+  "slug": "manipal-mit",
+  "name": "Manipal Institute of Technology",
+  "shortName": "MIT Manipal",
+  "description": "Manipal Institute of Technology is one of India's premier private engineering institutions. Known for its diverse student body, excellent infrastructure, and strong alumni network.",
+  "city": "Manipal",
+  "state": "Karnataka",
+  "type": "PRIVATE",
+  "category": "ENGINEERING",
+  "established": 1957,
+  "affiliation": "Manipal Academy of Higher Education",
+  "website": "https://manipal.edu/mit.html",
+  "naacGrade": "A+",
+  "programs": [
+   {
+    "name": "Computer Science & Engineering",
+    "degree": "B.Tech",
+    "durationYears": 4,
+    "totalSeats": 360,
+    "totalFee": 1000000
+   },
+   {
+    "name": "Information Technology",
+    "degree": "B.Tech",
+    "durationYears": 4,
+    "totalSeats": 180,
+    "totalFee": 950000
+   },
+   {
+    "name": "Electronics & Communication",
+    "degree": "B.Tech",
+    "durationYears": 4,
+    "totalSeats": 180,
+    "totalFee": 950000
+   }
+  ],
+  "placements": [
+   {
+    "year": 2024,
+    "avgPackage": 900000,
+    "highestPackage": 5000000,
+    "medianPackage": 700000,
+    "placementRate": 83,
+    "totalStudents": 1800,
+    "placed": 1494,
+    "topRecruiters": [
+     "TCS",
+     "Infosys",
+     "Wipro",
+     "Accenture",
+     "Capgemini"
+    ]
+   }
+  ],
+  "facilities": [
+   "Library",
+   "Sports Complex",
+   "Hostel",
+   "Hospital",
+   "Swimming Pool",
+   "Auditorium",
+   "Labs",
+   "Cafeteria",
+   "WiFi Campus",
+   "Gym"
+  ]
+ },
+ {
+  "slug": "sibm-pune",
+  "name": "Symbiosis Institute of Business Management",
+  "shortName": "SIBM Pune",
+  "description": "SIBM Pune is one of Maharashtra's top business schools, known for its rigorous MBA curriculum, industry exposure, and strong corporate connections in the Pune business ecosystem.",
+  "city": "Pune",
+  "state": "Maharashtra",
+  "type": "DEEMED",
+  "category": "MANAGEMENT",
+  "established": 1978,
+  "affiliation": "Symbiosis International University",
+  "website": "https://www.sibmpune.edu.in",
+  "naacGrade": "A",
+  "programs": [
+   {
+    "name": "Master of Business Administration",
+    "degree": "MBA",
+    "durationYears": 2,
+    "totalSeats": 180,
+    "totalFee": 1400000
+   },
+   {
+    "name": "MBA (Innovation & Entrepreneurship)",
+    "degree": "MBA",
+    "durationYears": 2,
+    "totalSeats": 60,
+    "totalFee": 1200000
+   }
+  ],
+  "placements": [
+   {
+    "year": 2024,
+    "avgPackage": 1700000,
+    "highestPackage": 6000000,
+    "medianPackage": 1500000,
+    "placementRate": 95,
+    "totalStudents": 180,
+    "placed": 171,
+    "topRecruiters": [
+     "Deloitte",
+     "PwC",
+     "KPMG",
+     "EY",
+     "Amazon"
+    ]
+   }
+  ],
+  "facilities": [
+   "Library",
+   "Hostel",
+   "Sports Facility",
+   "Auditorium",
+   "Research Centre",
+   "Cafeteria",
+   "WiFi Campus"
+  ]
+ },
+ {
+  "slug": "srm-kattankulathur",
+  "name": "SRM Institute of Science and Technology",
+  "shortName": "SRM IST",
+  "description": "SRM Institute of Science and Technology is a large deemed university with multiple campuses. Known for its engineering programs, research output, and excellent placement infrastructure.",
+  "city": "Kattankulathur",
+  "state": "Tamil Nadu",
+  "type": "DEEMED",
+  "category": "ENGINEERING",
+  "established": 1985,
+  "affiliation": "Deemed University",
+  "website": "https://www.srmist.edu.in",
+  "naacGrade": "A++",
+  "programs": [
+   {
+    "name": "Computer Science & Engineering",
+    "degree": "B.Tech",
+    "durationYears": 4,
+    "totalSeats": 1200,
+    "totalFee": 800000
+   },
+   {
+    "name": "Electronics & Communication",
+    "degree": "B.Tech",
+    "durationYears": 4,
+    "totalSeats": 600,
+    "totalFee": 750000
+   }
+  ],
+  "placements": [
+   {
+    "year": 2024,
+    "avgPackage": 700000,
+    "highestPackage": 4200000,
+    "medianPackage": 560000,
+    "placementRate": 80,
+    "totalStudents": 4000,
+    "placed": 3200,
+    "topRecruiters": [
+     "TCS",
+     "Infosys",
+     "Wipro",
+     "HCL",
+     "Cognizant"
+    ]
+   }
+  ],
+  "facilities": [
+   "Library",
+   "Sports Complex",
+   "Hostel",
+   "Hospital",
+   "Swimming Pool",
+   "Auditorium",
+   "Labs",
+   "Cafeteria",
+   "WiFi Campus"
+  ]
+ },
+ {
+  "slug": "nmims-mumbai",
+  "name": "NMIMS Mumbai",
+  "shortName": "NMIMS",
+  "description": "NMIMS (Narsee Monjee Institute of Management Studies) is a leading management and technology university in Mumbai, known for its MBA, MBA Tech, and engineering programs with strong industry linkages.",
+  "city": "Mumbai",
+  "state": "Maharashtra",
+  "type": "DEEMED",
+  "category": "MANAGEMENT",
+  "established": 1981,
+  "affiliation": "Deemed University",
+  "website": "https://www.nmims.edu",
+  "naacGrade": "A+",
+  "programs": [
+   {
+    "name": "Master of Business Administration",
+    "degree": "MBA",
+    "durationYears": 2,
+    "totalSeats": 540,
+    "totalFee": 2000000
+   },
+   {
+    "name": "MBA Technology Management",
+    "degree": "MBA",
+    "durationYears": 3,
+    "totalSeats": 120,
+    "totalFee": 2400000
+   },
+   {
+    "name": "Bachelor of Technology (Integrated)",
+    "degree": "B.Tech",
+    "durationYears": 5,
+    "totalSeats": 360,
+    "totalFee": 2000000
+   }
+  ],
+  "placements": [
+   {
+    "year": 2024,
+    "avgPackage": 2000000,
+    "highestPackage": 10000000,
+    "medianPackage": 1700000,
+    "placementRate": 97,
+    "totalStudents": 540,
+    "placed": 524,
+    "topRecruiters": [
+     "Amazon",
+     "Deloitte",
+     "ICICI Bank",
+     "Kotak",
+     "Accenture"
+    ]
+   }
+  ],
+  "facilities": [
+   "Library",
+   "Hostel",
+   "Sports Facility",
+   "Auditorium",
+   "Research Centre",
+   "Cafeteria",
+   "WiFi Campus",
+   "Placement Cell"
+  ]
+ },
+ {
+  "slug": "dtu-delhi",
+  "name": "Delhi College of Engineering",
+  "shortName": "DTU Delhi",
+  "description": "Delhi Technological University (formerly DCE) is one of Delhi's top engineering institutions. It offers excellent engineering programs with good placement records and is accessible through JEE Main scores.",
+  "city": "New Delhi",
+  "state": "Delhi",
+  "type": "GOVERNMENT",
+  "category": "ENGINEERING",
+  "established": 1941,
+  "affiliation": "State University",
+  "website": "https://dtu.ac.in",
+  "naacGrade": "A",
+  "programs": [
+   {
+    "name": "Computer Science & Engineering",
+    "degree": "B.Tech",
+    "durationYears": 4,
+    "totalSeats": 90,
+    "totalFee": 720000
+   },
+   {
+    "name": "Electronics & Communication",
+    "degree": "B.Tech",
+    "durationYears": 4,
+    "totalSeats": 90,
+    "totalFee": 720000
+   },
+   {
+    "name": "Mechanical Engineering",
+    "degree": "B.Tech",
+    "durationYears": 4,
+    "totalSeats": 60,
+    "totalFee": 720000
+   }
+  ],
+  "placements": [
+   {
+    "year": 2024,
+    "avgPackage": 1100000,
+    "highestPackage": 6000000,
+    "medianPackage": 900000,
+    "placementRate": 86,
+    "totalStudents": 600,
+    "placed": 516,
+    "topRecruiters": [
+     "Microsoft",
+     "Amazon",
+     "Samsung",
+     "Oracle",
+     "Sapient"
+    ]
+   }
+  ],
+  "facilities": [
+   "Library",
+   "Sports Complex",
+   "Hostel",
+   "Medical Centre",
+   "Auditorium",
+   "Labs",
+   "Cafeteria",
+   "WiFi Campus"
+  ]
+ },
+ {
+  "slug": "pict-pune",
+  "name": "Pune Institute of Computer Technology",
+  "shortName": "PICT Pune",
+  "description": "PICT is a well-regarded autonomous engineering college in Pune affiliated with Savitribai Phule Pune University. Known for its strong focus on computer science and consistent placement in top software companies.",
+  "city": "Pune",
+  "state": "Maharashtra",
+  "type": "PRIVATE",
+  "category": "ENGINEERING",
+  "established": 1983,
+  "affiliation": "Savitribai Phule Pune University",
+  "website": "https://pict.edu",
+  "naacGrade": "A",
+  "programs": [
+   {
+    "name": "Computer Engineering",
+    "degree": "B.E.",
+    "durationYears": 4,
+    "totalSeats": 240,
+    "totalFee": 520000
+   },
+   {
+    "name": "Information Technology",
+    "degree": "B.E.",
+    "durationYears": 4,
+    "totalSeats": 120,
+    "totalFee": 520000
+   },
+   {
+    "name": "Electronics & Telecom",
+    "degree": "B.E.",
+    "durationYears": 4,
+    "totalSeats": 120,
+    "totalFee": 520000
+   }
+  ],
+  "placements": [
+   {
+    "year": 2024,
+    "avgPackage": 700000,
+    "highestPackage": 3500000,
+    "medianPackage": 580000,
+    "placementRate": 88,
+    "totalStudents": 480,
+    "placed": 422,
+    "topRecruiters": [
+     "TCS",
+     "Infosys",
+     "Persistent",
+     "Cognizant",
+     "Capgemini"
+    ]
+   }
+  ],
+  "facilities": [
+   "Library",
+   "Sports Ground",
+   "Hostel",
+   "Medical Aid",
+   "Auditorium",
+   "Labs",
+   "Cafeteria",
+   "WiFi Campus"
+  ]
+ },
+ {
+  "slug": "psg-coimbatore",
+  "name": "PSG College of Technology",
+  "shortName": "PSG Tech",
+  "description": "PSG College of Technology is a premier autonomous institution in Coimbatore, Tamil Nadu. It is known for its strong engineering programs, industry partnerships, and excellent placement outcomes.",
+  "city": "Coimbatore",
+  "state": "Tamil Nadu",
+  "type": "PRIVATE",
+  "category": "ENGINEERING",
+  "established": 1951,
+  "affiliation": "Anna University",
+  "website": "https://www.psgtech.edu",
+  "naacGrade": "A+",
+  "programs": [
+   {
+    "name": "Computer Science & Engineering",
+    "degree": "B.E.",
+    "durationYears": 4,
+    "totalSeats": 120,
+    "totalFee": 480000
+   },
+   {
+    "name": "Electronics & Communication",
+    "degree": "B.E.",
+    "durationYears": 4,
+    "totalSeats": 120,
+    "totalFee": 480000
+   },
+   {
+    "name": "Mechanical Engineering",
+    "degree": "B.E.",
+    "durationYears": 4,
+    "totalSeats": 90,
+    "totalFee": 480000
+   }
+  ],
+  "placements": [
+   {
+    "year": 2024,
+    "avgPackage": 650000,
+    "highestPackage": 3000000,
+    "medianPackage": 540000,
+    "placementRate": 85,
+    "totalStudents": 600,
+    "placed": 510,
+    "topRecruiters": [
+     "TCS",
+     "Wipro",
+     "Infosys",
+     "CTS",
+     "HCL"
+    ]
+   }
+  ],
+  "facilities": [
+   "Library",
+   "Sports Ground",
+   "Hostel",
+   "Medical Centre",
+   "Auditorium",
+   "Labs",
+   "Cafeteria",
+   "WiFi Campus"
+  ]
+ },
+ {
+  "slug": "thapar-patiala",
+  "name": "Thapar Institute of Engineering and Technology",
+  "shortName": "Thapar University",
+  "description": "Thapar University is a leading deemed university in Punjab, consistently ranked among India's top private engineering institutions. Known for research output and strong placements in core and IT sectors.",
+  "city": "Patiala",
+  "state": "Punjab",
+  "type": "DEEMED",
+  "category": "ENGINEERING",
+  "established": 1956,
+  "affiliation": "Deemed University",
+  "website": "https://www.thapar.edu",
+  "naacGrade": "A",
+  "programs": [
+   {
+    "name": "Computer Science & Engineering",
+    "degree": "B.E.",
+    "durationYears": 4,
+    "totalSeats": 240,
+    "totalFee": 1120000
+   },
+   {
+    "name": "Electronics & Communication",
+    "degree": "B.E.",
+    "durationYears": 4,
+    "totalSeats": 120,
+    "totalFee": 1120000
+   },
+   {
+    "name": "Mechanical Engineering",
+    "degree": "B.E.",
+    "durationYears": 4,
+    "totalSeats": 120,
+    "totalFee": 1120000
+   }
+  ],
+  "placements": [
+   {
+    "year": 2024,
+    "avgPackage": 1000000,
+    "highestPackage": 5000000,
+    "medianPackage": 820000,
+    "placementRate": 85,
+    "totalStudents": 900,
+    "placed": 765,
+    "topRecruiters": [
+     "Microsoft",
+     "Amazon",
+     "Samsung",
+     "Nagarro",
+     "Tekion"
+    ]
+   }
+  ],
+  "facilities": [
+   "Library",
+   "Sports Complex",
+   "Hostel",
+   "Medical Centre",
+   "Swimming Pool",
+   "Auditorium",
+   "Labs",
+   "Cafeteria",
+   "WiFi Campus",
+   "Gym"
+  ]
+ },
+ {
+  "slug": "amity-noida",
+  "name": "Amity University Noida",
+  "shortName": "Amity Noida",
+  "description": "Amity University is one of India's largest private universities, offering a wide range of programs across engineering, management, law, design, and more. Known for its infrastructure and diverse course offerings.",
+  "city": "Noida",
+  "state": "Uttar Pradesh",
+  "type": "PRIVATE",
+  "category": "ENGINEERING",
+  "established": 2005,
+  "affiliation": "Private University",
+  "website": "https://www.amity.edu",
+  "naacGrade": "A+",
+  "programs": [
+   {
+    "name": "Computer Science & Engineering",
+    "degree": "B.Tech",
+    "durationYears": 4,
+    "totalSeats": 600,
+    "totalFee": 800000
+   },
+   {
+    "name": "Information Technology",
+    "degree": "B.Tech",
+    "durationYears": 4,
+    "totalSeats": 300,
+    "totalFee": 800000
+   },
+   {
+    "name": "Master of Business Administration",
+    "degree": "MBA",
+    "durationYears": 2,
+    "totalSeats": 300,
+    "totalFee": 1200000
+   }
+  ],
+  "placements": [
+   {
+    "year": 2024,
+    "avgPackage": 600000,
+    "highestPackage": 3000000,
+    "medianPackage": 480000,
+    "placementRate": 75,
+    "totalStudents": 2000,
+    "placed": 1500,
+    "topRecruiters": [
+     "TCS",
+     "Wipro",
+     "HCL",
+     "Infosys",
+     "Cognizant"
+    ]
+   }
+  ],
+  "facilities": [
+   "Library",
+   "Sports Complex",
+   "Hostel",
+   "Hospital",
+   "Swimming Pool",
+   "Auditorium",
+   "Labs",
+   "Cafeteria",
+   "WiFi Campus",
+   "Food Court",
+   "Gym"
+  ]
+ },
+ {
+  "slug": "christ-university-bangalore",
+  "name": "Christ University",
+  "shortName": "Christ University",
+  "description": "Christ University is a reputed deemed university in Bangalore, known for its commerce, management, and social science programs. It has a strong emphasis on holistic education and co-curricular excellence.",
+  "city": "Bangalore",
+  "state": "Karnataka",
+  "type": "DEEMED",
+  "category": "COMMERCE",
+  "established": 1969,
+  "affiliation": "Deemed University",
+  "website": "https://christuniversity.in",
+  "naacGrade": "A++",
+  "programs": [
+   {
+    "name": "Bachelor of Commerce (Honours)",
+    "degree": "B.Com",
+    "durationYears": 3,
+    "totalSeats": 360,
+    "totalFee": 450000
+   },
+   {
+    "name": "Master of Business Administration",
+    "degree": "MBA",
+    "durationYears": 2,
+    "totalSeats": 120,
+    "totalFee": 900000
+   },
+   {
+    "name": "Bachelor of Arts Economics",
+    "degree": "B.A.",
+    "durationYears": 3,
+    "totalSeats": 120,
+    "totalFee": 400000
+   }
+  ],
+  "placements": [
+   {
+    "year": 2024,
+    "avgPackage": 650000,
+    "highestPackage": 2500000,
+    "medianPackage": 540000,
+    "placementRate": 82,
+    "totalStudents": 800,
+    "placed": 656,
+    "topRecruiters": [
+     "Deloitte",
+     "KPMG",
+     "EY",
+     "HDFC Bank",
+     "Axis Bank"
+    ]
+   }
+  ],
+  "facilities": [
+   "Library",
+   "Sports Complex",
+   "Hostel",
+   "Medical Centre",
+   "Auditorium",
+   "Cafeteria",
+   "WiFi Campus",
+   "Gym"
+  ]
+ },
+ {
+  "slug": "jadavpur-university",
+  "name": "Jadavpur University",
+  "shortName": "Jadavpur University",
+  "description": "Jadavpur University is a premier public university in Kolkata, one of the oldest and most respected in eastern India. Its engineering, science, and arts faculties have produced numerous notable alumni.",
+  "city": "Kolkata",
+  "state": "West Bengal",
+  "type": "GOVERNMENT",
+  "category": "ENGINEERING",
+  "established": 1955,
+  "affiliation": "State University",
+  "website": "https://jadavpuruniversity.in",
+  "naacGrade": "A++",
+  "programs": [
+   {
+    "name": "Computer Science & Engineering",
+    "degree": "B.E.",
+    "durationYears": 4,
+    "totalSeats": 60,
+    "totalFee": 120000
+   },
+   {
+    "name": "Electronics & Telecommunication",
+    "degree": "B.E.",
+    "durationYears": 4,
+    "totalSeats": 60,
+    "totalFee": 120000
+   },
+   {
+    "name": "Mechanical Engineering",
+    "degree": "B.E.",
+    "durationYears": 4,
+    "totalSeats": 60,
+    "totalFee": 120000
+   }
+  ],
+  "placements": [
+   {
+    "year": 2024,
+    "avgPackage": 900000,
+    "highestPackage": 5000000,
+    "medianPackage": 700000,
+    "placementRate": 84,
+    "totalStudents": 350,
+    "placed": 294,
+    "topRecruiters": [
+     "TCS",
+     "Wipro",
+     "Infosys",
+     "IBM",
+     "Goldman Sachs"
+    ]
+   }
+  ],
+  "facilities": [
+   "Library",
+   "Sports Ground",
+   "Hostel",
+   "Medical Centre",
+   "Auditorium",
+   "Labs",
+   "Cafeteria",
+   "WiFi Campus"
+  ]
+ },
+ {
+  "slug": "nsut-delhi",
+  "name": "Netaji Subhas University of Technology",
+  "shortName": "NSUT Delhi",
+  "description": "NSUT (formerly NSIT) is a prestigious government engineering university in Delhi. Known for its strong computer science and electronics programs with excellent placement in top tech companies.",
+  "city": "New Delhi",
+  "state": "Delhi",
+  "type": "GOVERNMENT",
+  "category": "ENGINEERING",
+  "established": 1983,
+  "affiliation": "State University (Delhi)",
+  "website": "https://nsut.ac.in",
+  "naacGrade": "A",
+  "programs": [
+   {
+    "name": "Computer Science & Engineering",
+    "degree": "B.Tech",
+    "durationYears": 4,
+    "totalSeats": 90,
+    "totalFee": 720000
+   },
+   {
+    "name": "Electronics & Communication",
+    "degree": "B.Tech",
+    "durationYears": 4,
+    "totalSeats": 90,
+    "totalFee": 720000
+   },
+   {
+    "name": "Information Technology",
+    "degree": "B.Tech",
+    "durationYears": 4,
+    "totalSeats": 60,
+    "totalFee": 720000
+   }
+  ],
+  "placements": [
+   {
+    "year": 2024,
+    "avgPackage": 1000000,
+    "highestPackage": 5500000,
+    "medianPackage": 800000,
+    "placementRate": 87,
+    "totalStudents": 550,
+    "placed": 479,
+    "topRecruiters": [
+     "Amazon",
+     "Microsoft",
+     "Oracle",
+     "Samsung",
+     "Nagarro"
+    ]
+   }
+  ],
+  "facilities": [
+   "Library",
+   "Sports Complex",
+   "Hostel",
+   "Medical Aid",
+   "Auditorium",
+   "Labs",
+   "Cafeteria",
+   "WiFi Campus"
+  ]
+ },
+ {
+  "slug": "kiit-bhubaneswar",
+  "name": "Kalinga Institute of Industrial Technology",
+  "shortName": "KIIT University",
+  "description": "KIIT is a leading deemed university in Bhubaneswar known for its engineering, management, and law programs. It features a massive campus, strong international collaborations, and growing placement record.",
+  "city": "Bhubaneswar",
+  "state": "Odisha",
+  "type": "DEEMED",
+  "category": "ENGINEERING",
+  "established": 1992,
+  "affiliation": "Deemed University",
+  "website": "https://kiit.ac.in",
+  "naacGrade": "A+",
+  "programs": [
+   {
+    "name": "Computer Science & Engineering",
+    "degree": "B.Tech",
+    "durationYears": 4,
+    "totalSeats": 720,
+    "totalFee": 800000
+   },
+   {
+    "name": "Electronics & Electrical Engineering",
+    "degree": "B.Tech",
+    "durationYears": 4,
+    "totalSeats": 360,
+    "totalFee": 750000
+   },
+   {
+    "name": "Master of Business Administration",
+    "degree": "MBA",
+    "durationYears": 2,
+    "totalSeats": 240,
+    "totalFee": 1200000
+   }
+  ],
+  "placements": [
+   {
+    "year": 2024,
+    "avgPackage": 750000,
+    "highestPackage": 4500000,
+    "medianPackage": 600000,
+    "placementRate": 82,
+    "totalStudents": 2500,
+    "placed": 2050,
+    "topRecruiters": [
+     "TCS",
+     "Infosys",
+     "Wipro",
+     "Accenture",
+     "Tech Mahindra"
+    ]
+   }
+  ],
+  "facilities": [
+   "Library",
+   "Sports Complex",
+   "Hostel",
+   "Hospital",
+   "Swimming Pool",
+   "Auditorium",
+   "Labs",
+   "Cafeteria",
+   "WiFi Campus",
+   "Indoor Stadium"
+  ]
+ }
+]

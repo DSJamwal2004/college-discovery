@@ -1,225 +1,44 @@
-// prisma/schema.prisma
+// AdmitIQ data model (v2)
+//
+// Rules (see DATA_QUALITY_AUDIT.md):
+//  * Every fact-bearing row has a VerificationStatus and an optional DataSource.
+//  * VERIFIED requires a sourceId (enforced in the service layer).
+//  * Time-sensitive values (fees, eligibility, dates, rankings) carry an academic year.
+//  * Missing values stay NULL; nothing is imputed.
+
 generator client {
-  provider = "prisma-client-js"
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  directUrl  = env("DIRECT_URL")
+  extensions = [pg_trgm]
 }
 
-model User {
-  id            String    @id @default(cuid())
-  name          String?
-  email         String    @unique
-  emailVerified DateTime?
-  password      String?
-  image         String?
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
+// ───────────────────────── Enums ─────────────────────────
 
-  savedColleges    SavedCollege[]
-  savedComparisons SavedComparison[]
-  reviews          Review[]
-
-  @@map("users")
+enum Role {
+  STUDENT
+  ADMIN
 }
 
-model College {
-  id          String  @id @default(cuid())
-  name        String
-  slug        String  @unique
-  shortName   String?
-  logo        String?
-  coverImage  String?
-  description String?
-
-  // Location
-  city        String
-  state       String
-  country     String  @default("India")
-  address     String?
-  pincode     String?
-
-  // Classification
-  type        CollegeType  @default(PRIVATE)
-  category    CollegeCategory
-  established Int?
-  affiliation String?
-
-  // Key metrics (denormalized for fast listing)
-  totalFees         Int?     // annual fees in INR
-  avgPackage        Int?     // average placement package in LPA * 100000
-  highestPackage    Int?
-  acceptanceRate    Float?
-  ranking           Int?
-  naacGrade         String?
-  nbaAccredited     Boolean  @default(false)
-
-  // Aggregate ratings (recomputed from reviews)
-  overallRating     Float?
-  facultyRating     Float?
-  infrastructureRating Float?
-  placementRating   Float?
-  reviewCount       Int      @default(0)
-
-  // Contact
-  website     String?
-  phone       String?
-  email       String?
-
-  // Search
-  searchVector String? // for full-text search
-
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-
-  courses          Course[]
-  placementStats   PlacementStat[]
-  reviews          Review[]
-  savedBy          SavedCollege[]
-  comparisonsA     SavedComparison[] @relation("CollegeA")
-  comparisonsB     SavedComparison[] @relation("CollegeB")
-  comparisonsC     SavedComparison[] @relation("CollegeC")
-  highlights       CollegeHighlight[]
-  facilities       CollegeFacility[]
-
-  @@index([city])
-  @@index([state])
-  @@index([type])
-  @@index([category])
-  @@index([ranking])
-  @@index([overallRating])
-  @@map("colleges")
+enum VerificationStatus {
+  VERIFIED // checked against the cited source on verifiedAt
+  UNVERIFIED // imported or entered, not yet checked against an official source
+  OUTDATED // was verified, but the source has since changed or the year has passed
+  DISPUTED // a report or check contradicts the value
 }
 
-model Course {
-  id           String @id @default(cuid())
-  collegeId    String
-  college      College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
-
-  name         String
-  degree       String  // B.Tech, MBA, BBA, etc.
-  duration     Int     // in years
-  totalSeats   Int?
-  fees         Int?    // total course fees in INR
-  cutoffRank   Int?    // JEE/CAT rank cutoff
-  eligibility  String?
-
-  createdAt    DateTime @default(now())
-
-  @@index([collegeId])
-  @@map("courses")
-}
-
-model PlacementStat {
-  id              String  @id @default(cuid())
-  collegeId       String
-  college         College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
-
-  year            Int
-  avgPackage      Int     // in LPA * 100000 (stored as paise equivalent for int math)
-  highestPackage  Int?
-  medianPackage   Int?
-  placementRate   Float   // 0-100
-  totalStudents   Int?
-  placed          Int?
-  topRecruiters   String[] // array of company names
-
-  createdAt       DateTime @default(now())
-
-  @@unique([collegeId, year])
-  @@index([collegeId])
-  @@map("placement_stats")
-}
-
-model Review {
-  id          String  @id @default(cuid())
-  collegeId   String
-  college     College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
-  userId      String
-  user        User    @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  batch       Int?    // graduation year
-  program     String? // e.g. "B.Tech CSE"
-
-  overallRating        Float
-  facultyRating        Float?
-  infrastructureRating Float?
-  placementRating      Float?
-
-  title       String?
-  body        String
-  pros        String?
-  cons        String?
-
-  verified    Boolean  @default(false)
-  helpful     Int      @default(0)
-
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-
-  @@unique([collegeId, userId])
-  @@index([collegeId])
-  @@index([userId])
-  @@map("reviews")
-}
-
-model SavedCollege {
-  id        String  @id @default(cuid())
-  userId    String
-  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
-  collegeId String
-  college   College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
-  createdAt DateTime @default(now())
-
-  @@unique([userId, collegeId])
-  @@index([userId])
-  @@map("saved_colleges")
-}
-
-model SavedComparison {
-  id        String  @id @default(cuid())
-  userId    String
-  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  title     String?
-  collegeAId String
-  collegeBId String
-  collegeCId String?
-
-  collegeA  College @relation("CollegeA", fields: [collegeAId], references: [id])
-  collegeB  College @relation("CollegeB", fields: [collegeBId], references: [id])
-  collegeC  College? @relation("CollegeC", fields: [collegeCId], references: [id])
-
-  createdAt DateTime @default(now())
-
-  @@index([userId])
-  @@map("saved_comparisons")
-}
-
-model CollegeHighlight {
-  id        String  @id @default(cuid())
-  collegeId String
-  college   College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
-  label     String
-  value     String
-  icon      String?
-  order     Int     @default(0)
-
-  @@index([collegeId])
-  @@map("college_highlights")
-}
-
-model CollegeFacility {
-  id        String  @id @default(cuid())
-  collegeId String
-  college   College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
-  name      String
-  available Boolean @default(true)
-
-  @@index([collegeId])
-  @@map("college_facilities")
+enum SourceKind {
+  OFFICIAL_INSTITUTION
+  GOVERNMENT
+  REGULATOR
+  EXAM_BODY
+  LEGACY_IMPORT
+  ADMIN_ENTRY
 }
 
 enum CollegeType {
@@ -240,4 +59,543 @@ enum CollegeCategory {
   DESIGN
   PHARMACY
   HOTEL_MANAGEMENT
+}
+
+enum DegreeLevel {
+  DIPLOMA
+  UNDERGRADUATE
+  POSTGRADUATE
+  DOCTORAL
+  CERTIFICATE
+}
+
+enum Qualification {
+  CLASS_12
+  GRADUATION
+}
+
+enum ShortlistStatus {
+  CONSIDERING
+  SHORTLISTED
+  APPLYING
+  APPLIED
+  DROPPED
+}
+
+enum ReportStatus {
+  OPEN
+  RESOLVED
+  REJECTED
+}
+
+enum ImportStatus {
+  COMPLETED
+  PARTIAL
+  FAILED
+}
+
+// ───────────────────────── Users ─────────────────────────
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  emailVerified DateTime?
+  password      String?
+  image         String?
+  role          Role      @default(STUDENT)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  profile          StudentProfile?
+  savedColleges    SavedCollege[]
+  savedComparisons SavedComparison[]
+  searchHistory    SearchHistory[]
+  recentViews      RecentView[]
+  conversations    Conversation[]
+  reports          DataReport[]      @relation("ReportReporter")
+  resolvedReports  DataReport[]      @relation("ReportResolver")
+  auditLogs        AuditLog[]
+  importJobs       ImportJob[]
+
+  @@map("users")
+}
+
+/// Only what the recommender needs. No caste/category, phone or address.
+model StudentProfile {
+  id                String            @id @default(cuid())
+  userId            String            @unique
+  user              User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  streams           CollegeCategory[]
+  degreeLevel       DegreeLevel?
+  interests         String[] // specialisation keywords, e.g. "computer science"
+  preferredStates   String[]
+  maxAnnualBudget   Int? // INR per year
+  class12Percent    Float?
+  class12Subjects   String[]
+  graduationPercent Float?
+  /// [{ exam: "jee-main", percentile?: number, rank?: number, score?: number }]
+  examScores        Json?
+  /// Recommendation weights chosen by the student
+  weights           Json?
+  updatedAt         DateTime          @updatedAt
+
+  @@map("student_profiles")
+}
+
+// ───────────────────────── Provenance ─────────────────────────
+
+model DataSource {
+  id          String     @id @default(cuid())
+  name        String
+  publisher   String?
+  url         String
+  kind        SourceKind
+  retrievedAt DateTime
+  notes       String?
+  createdAt   DateTime   @default(now())
+
+  colleges       College[]
+  programs       Program[]         @relation("ProgramSource")
+  programFees    Program[]         @relation("ProgramFeeSource")
+  exams          Exam[]
+  eligibility    EligibilityRule[]
+  rankings       Ranking[]
+  accreditations Accreditation[]
+  placements     PlacementStat[]
+  scholarships   Scholarship[]
+  events         AdmissionEvent[]
+
+  @@unique([url, kind])
+  @@map("data_sources")
+}
+
+// ───────────────────────── Institutions ─────────────────────────
+
+model College {
+  id            String             @id @default(cuid())
+  name          String
+  slug          String             @unique
+  shortName     String?
+  logo          String?
+  description   String?
+  city          String
+  state         String
+  country       String             @default("India")
+  address       String?
+  pincode       String?
+  type          CollegeType        @default(PRIVATE)
+  category      CollegeCategory
+  established   Int?
+  affiliation   String?
+  website       String?
+  admissionsUrl String?
+  phone         String?
+  email         String?
+  status        VerificationStatus @default(UNVERIFIED)
+  sourceId      String?
+  source        DataSource?        @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+  verifiedAt    DateTime?
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+
+  programs        Program[]
+  placementStats  PlacementStat[]
+  rankings        Ranking[]
+  accreditations  Accreditation[]
+  facilities      CollegeFacility[]
+  scholarships    Scholarship[]
+  events          AdmissionEvent[]
+  savedBy         SavedCollege[]
+  comparisonItems ComparisonItem[]
+  recentViews     RecentView[]
+  reports         DataReport[]
+
+  @@index([city])
+  @@index([state])
+  @@index([type])
+  @@index([category])
+  @@index([name(ops: raw("gin_trgm_ops"))], map: "colleges_name_trgm_idx", type: Gin)
+  @@index([shortName(ops: raw("gin_trgm_ops"))], map: "colleges_shortName_trgm_idx", type: Gin)
+  @@index([city(ops: raw("gin_trgm_ops"))], map: "colleges_city_trgm_idx", type: Gin)
+  @@map("colleges")
+}
+
+model Program {
+  id              String             @id @default(cuid())
+  collegeId       String
+  college         College            @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  name            String
+  degree          String // B.Tech, MBA, …
+  level           DegreeLevel
+  stream          CollegeCategory
+  specialization  String? // normalised, e.g. "computer science"
+  durationYears   Int                @map("duration")
+  totalSeats      Int?
+  /// Total programme tuition in INR for the whole duration
+  totalFee        Int?               @map("fees")
+  /// Annual tuition in INR when the source states it explicitly
+  annualFee       Int?
+  feeAcademicYear String? // e.g. "2025-26"; NULL = unknown
+  feeStatus       VerificationStatus @default(UNVERIFIED)
+  feeSourceId     String?
+  feeSource       DataSource?        @relation("ProgramFeeSource", fields: [feeSourceId], references: [id], onDelete: SetNull)
+  status          VerificationStatus @default(UNVERIFIED)
+  sourceId        String?
+  source          DataSource?        @relation("ProgramSource", fields: [sourceId], references: [id], onDelete: SetNull)
+  verifiedAt      DateTime?
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @default(now()) @updatedAt
+
+  exams       ProgramExam[]
+  eligibility EligibilityRule[]
+  reports     DataReport[]
+
+  @@index([collegeId])
+  @@index([stream, level])
+  @@index([specialization])
+  @@index([name(ops: raw("gin_trgm_ops"))], map: "courses_name_trgm_idx", type: Gin)
+  @@map("courses")
+}
+
+model Exam {
+  id             String             @id @default(cuid())
+  slug           String             @unique
+  name           String
+  shortName      String
+  conductingBody String?
+  website        String?
+  level          String // National | State | Institute
+  streams        CollegeCategory[]
+  description    String?
+  /// How students usually report results for this exam
+  scoreType      String? // PERCENTILE | RANK | SCORE
+  status         VerificationStatus @default(UNVERIFIED)
+  sourceId       String?
+  source         DataSource?        @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+  verifiedAt     DateTime?
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @default(now()) @updatedAt
+
+  programs    ProgramExam[]
+  eligibility EligibilityRule[]
+  events      AdmissionEvent[]
+
+  @@map("exams")
+}
+
+model ProgramExam {
+  programId String
+  program   Program            @relation(fields: [programId], references: [id], onDelete: Cascade)
+  examId    String
+  exam      Exam               @relation(fields: [examId], references: [id], onDelete: Cascade)
+  notes     String?
+  status    VerificationStatus @default(UNVERIFIED)
+  sourceId  String?
+
+  @@id([programId, examId])
+  @@index([examId])
+  @@map("program_exams")
+}
+
+/// One structured requirement. A programme can have several (all must hold).
+model EligibilityRule {
+  id                String             @id @default(cuid())
+  programId         String
+  program           Program            @relation(fields: [programId], references: [id], onDelete: Cascade)
+  qualification     Qualification
+  minPercent        Float?
+  requiredSubjects  String[]
+  examId            String?
+  exam              Exam?              @relation(fields: [examId], references: [id], onDelete: SetNull)
+  minExamPercentile Float?
+  maxExamRank       Int?
+  notes             String?
+  academicYear      String?
+  status            VerificationStatus @default(UNVERIFIED)
+  sourceId          String?
+  source            DataSource?        @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+  verifiedAt        DateTime?
+  createdAt         DateTime           @default(now())
+
+  @@index([programId])
+  @@map("eligibility_rules")
+}
+
+model Ranking {
+  id         String             @id @default(cuid())
+  collegeId  String
+  college    College            @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  body       String // e.g. NIRF
+  category   String // e.g. Engineering, Management, Overall
+  year       Int
+  rank       Int?
+  rankBand   String? // e.g. "101-150"
+  status     VerificationStatus @default(UNVERIFIED)
+  sourceId   String?
+  source     DataSource?        @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+  verifiedAt DateTime?
+
+  @@unique([collegeId, body, category, year])
+  @@map("rankings")
+}
+
+model Accreditation {
+  id         String             @id @default(cuid())
+  collegeId  String
+  college    College            @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  body       String // NAAC, NBA, AACSB, …
+  grade      String?
+  scope      String? // institution or programme name
+  validUntil DateTime?
+  status     VerificationStatus @default(UNVERIFIED)
+  sourceId   String?
+  source     DataSource?        @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+  verifiedAt DateTime?
+
+  @@index([collegeId])
+  @@map("accreditations")
+}
+
+model PlacementStat {
+  id             String             @id @default(cuid())
+  collegeId      String
+  college        College            @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  year           Int
+  programScope   String? // which programmes the figures cover
+  avgPackage     Int? // INR per annum
+  highestPackage Int?
+  medianPackage  Int?
+  placementRate  Float? // 0-100
+  totalStudents  Int?
+  placed         Int?
+  topRecruiters  String[]
+  status         VerificationStatus @default(UNVERIFIED)
+  sourceId       String?
+  source         DataSource?        @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+  verifiedAt     DateTime?
+  createdAt      DateTime           @default(now())
+
+  @@unique([collegeId, year])
+  @@index([collegeId])
+  @@map("placement_stats")
+}
+
+model CollegeFacility {
+  id        String             @id @default(cuid())
+  collegeId String
+  college   College            @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  name      String
+  available Boolean            @default(true)
+  status    VerificationStatus @default(UNVERIFIED)
+
+  @@index([collegeId])
+  @@map("college_facilities")
+}
+
+model Scholarship {
+  id              String             @id @default(cuid())
+  name            String
+  provider        String
+  url             String?
+  description     String?
+  amountText      String?
+  eligibilityText String?
+  collegeId       String? // NULL = not tied to one institution
+  college         College?           @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  streams         CollegeCategory[]
+  academicYear    String?
+  status          VerificationStatus @default(UNVERIFIED)
+  sourceId        String?
+  source          DataSource?        @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+  verifiedAt      DateTime?
+  createdAt       DateTime           @default(now())
+
+  @@index([collegeId])
+  @@map("scholarships")
+}
+
+/// Application windows, exam dates, counselling rounds.
+model AdmissionEvent {
+  id           String             @id @default(cuid())
+  title        String
+  collegeId    String?
+  college      College?           @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  examId       String?
+  exam         Exam?              @relation(fields: [examId], references: [id], onDelete: Cascade)
+  startDate    DateTime?
+  endDate      DateTime?
+  academicYear String
+  url          String?
+  status       VerificationStatus @default(UNVERIFIED)
+  sourceId     String?
+  source       DataSource?        @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+  verifiedAt   DateTime?
+  createdAt    DateTime           @default(now())
+
+  @@index([collegeId])
+  @@index([examId])
+  @@map("admission_events")
+}
+
+// ───────────────────────── Student workflows ─────────────────────────
+
+model SavedCollege {
+  id        String          @id @default(cuid())
+  userId    String
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  collegeId String
+  college   College         @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  status    ShortlistStatus @default(CONSIDERING)
+  note      String?
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @default(now()) @updatedAt
+
+  @@unique([userId, collegeId])
+  @@index([userId])
+  @@map("saved_colleges")
+}
+
+model SavedComparison {
+  id        String           @id @default(cuid())
+  userId    String
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String?
+  createdAt DateTime         @default(now())
+  items     ComparisonItem[]
+
+  @@index([userId])
+  @@map("saved_comparisons")
+}
+
+model ComparisonItem {
+  comparisonId String
+  comparison   SavedComparison @relation(fields: [comparisonId], references: [id], onDelete: Cascade)
+  collegeId    String
+  college      College         @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  position     Int
+
+  @@id([comparisonId, collegeId])
+  @@map("comparison_items")
+}
+
+model SearchHistory {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  query       String
+  filters     Json
+  resultCount Int
+  createdAt   DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@map("search_history")
+}
+
+model RecentView {
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  collegeId String
+  college   College  @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  viewedAt  DateTime @default(now())
+
+  @@id([userId, collegeId])
+  @@index([userId, viewedAt])
+  @@map("recent_views")
+}
+
+model Conversation {
+  id        String    @id @default(cuid())
+  userId    String?
+  user      User?     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// SHA-256 of an httpOnly cookie for signed-out visitors
+  anonKey   String?
+  title     String?
+  /// Structured discovery state carried between turns (criteria, last results)
+  context   Json?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  messages  Message[]
+
+  @@index([userId, updatedAt])
+  @@index([anonKey])
+  @@map("conversations")
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  role           String // user | assistant
+  content        String
+  data           Json?
+  createdAt      DateTime     @default(now())
+
+  @@index([conversationId, createdAt])
+  @@map("messages")
+}
+
+// ───────────────────────── Data management ─────────────────────────
+
+model DataReport {
+  id           String       @id @default(cuid())
+  collegeId    String?
+  college      College?     @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  programId    String?
+  program      Program?     @relation(fields: [programId], references: [id], onDelete: Cascade)
+  field        String?
+  message      String
+  evidenceUrl  String?
+  status       ReportStatus @default(OPEN)
+  reporterId   String?
+  reporter     User?        @relation("ReportReporter", fields: [reporterId], references: [id], onDelete: SetNull)
+  resolution   String?
+  resolvedById String?
+  resolvedBy   User?        @relation("ReportResolver", fields: [resolvedById], references: [id], onDelete: SetNull)
+  createdAt    DateTime     @default(now())
+  resolvedAt   DateTime?
+
+  @@index([status, createdAt])
+  @@map("data_reports")
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  actor      User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  action     String
+  entityType String
+  entityId   String
+  changes    Json?
+  createdAt  DateTime @default(now())
+
+  @@index([entityType, entityId])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+model ImportJob {
+  id        String       @id @default(cuid())
+  actorId   String?
+  actor     User?        @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  kind      String
+  filename  String?
+  status    ImportStatus
+  totalRows Int
+  created   Int
+  updated   Int
+  failed    Int
+  errors    Json
+  createdAt DateTime     @default(now())
+
+  @@index([createdAt])
+  @@map("import_jobs")
+}
+
+model RateLimit {
+  key         String   @id
+  windowStart DateTime
+  count       Int
+
+  @@map("rate_limits")
 }
