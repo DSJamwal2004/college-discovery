@@ -2,7 +2,7 @@
 
 **Indian college discovery built on sourced, verifiable data.** You can search programmes, fees, rankings and eligibility across institutions, compare them side by side, get explainable matches, and ask questions in plain language. Every figure shows where it came from and whether it has been checked.
 
-> **Deployment status:** the live URL (https://college-discovery-roan.vercel.app/) still serves **v1**. v2 lives on branch `admitiq-v2` and is not deployed yet; see [DEPLOYMENT.md](DEPLOYMENT.md).
+> **Live:** https://college-discovery-roan.vercel.app/ · deployment notes in [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## What it does
 

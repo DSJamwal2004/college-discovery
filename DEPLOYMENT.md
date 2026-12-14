@@ -1,6 +1,6 @@
 # Deployment
 
-> **Status (2026-12-14): v2 is NOT deployed.** The live Vercel URL still serves v1 from `main`. Everything below is prepared and rehearsed locally. Three steps need the owner, because they touch production or cost money: back up and migrate the Neon database, deploy, and (optionally) enable the paid AI provider.
+> **Status (2026-12-14): v2 is deployed.** The Neon database was backed up, baselined, migrated and seeded on 2026-12-14, and `main` is live on Vercel. Section 3 is kept as the record and for future environments. The paid AI provider is still off.
 
 ## 1. Target platform
 

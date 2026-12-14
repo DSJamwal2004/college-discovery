@@ -1,6 +1,6 @@
 # AdmitIQ — Project status
 
-_As of 2026-12-14, branch `admitiq-v2` (not committed, not deployed)._
+_As of 2026-12-14: v2 merged to `main`, deployed on Vercel, production database migrated._
 
 ## Summary
 
@@ -15,7 +15,7 @@ AdmitIQ v2 is implemented and tested locally. Its data model is built on provena
 - An admin data desk: edits, verification, reports, CSV import and an audit log.
 - Security hardening, CI and documentation.
 
-The live site is still v1 until the owner completes the steps below.
+v2 is live at https://college-discovery-roan.vercel.app/ (production database migrated and seeded on 2026-12-14; `/api/health` reports ok).
 
 ## Feature status
 
@@ -32,7 +32,7 @@ The live site is still v1 until the owner completes the steps below.
 | Security | ✅ | Headers, rate limits, role re-check, owner scoping, bcrypt; 0 audit findings. |
 | CI | ✅ Written | `.github/workflows/ci.yml`; it has not run on GitHub yet (nothing pushed). |
 | Data verification | ⚠️ Partial | NIRF ranks are verified (19). 12 of 52 eligibility rules and 2 of 13 exams are verified. **No fees are verified yet.** See DATA_QUALITY_AUDIT.md §6. |
-| Deployment | ⛔ Not deployed | Runbook in DEPLOYMENT.md. |
+| Deployment | ✅ Live | Merged to `main`; Neon migrated with `0_init` baseline + `20261214000000_v2_provenance`, reference data seeded. Pre-migration backup: `backups/prod-2026-12-14.dump`. |
 
 ## Actions that need the owner
 
@@ -45,4 +45,5 @@ The live site is still v1 until the owner completes the steps below.
 
 - The dev and test databases run on an isolated PostgreSQL 18 cluster on port 5433 (`admitiq_dev`, `admitiq_test`, `admitiq_rehearsal`). Data directory: `C:/Users/dsjam/admitiq-pgdata`.
 - `.env` and `.env.local` point `DATABASE_URL` at the local dev database. The production URL is kept under `PROD_DATABASE_URL`, which nothing in the app reads.
+- Production has no user accounts: the v1 demo account (`demo@example.com`, whose password had been published) was deleted on 2026-12-14. Create the first production admin with the seed (DEPLOYMENT.md §3, step 5).
 - A local-only admin account (`admin@admitiq.localhost`) exists in the dev database. Its password is in the git-ignored `.env`.
