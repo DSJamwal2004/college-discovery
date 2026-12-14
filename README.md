@@ -1,481 +1,119 @@
-# 🎓 AdmitIQ — College Discovery Platform
-
-<p align="center">
-
-![Next.js](https://img.shields.io/badge/Next.js-14-black?logo=next.js)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)
-![Prisma](https://img.shields.io/badge/Prisma-ORM-2D3748?logo=prisma)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon-blue?logo=postgresql)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-38BDF8?logo=tailwind-css)
-![NextAuth](https://img.shields.io/badge/Auth-NextAuth-green)
-![License](https://img.shields.io/badge/License-MIT-yellow)
-
-</p>
-
-A production-ready **College Discovery Platform** that enables students to explore, search, compare, and save India's leading colleges through a modern, responsive interface.
-
-Built using **Next.js 14**, **TypeScript**, **Prisma**, **PostgreSQL**, and **NextAuth**, AdmitIQ demonstrates modern full-stack development practices including authentication, server-side rendering, REST APIs, relational database design, and responsive UI development.
-
----
-
-## 🌐 Live Demo
-
-**🚀 Production:** https://college-discovery-roan.vercel.app/
-
----
-
-## 📌 Project Overview
-
-Choosing the right college can be overwhelming due to scattered information across multiple sources. AdmitIQ centralizes essential college data into a single platform where users can:
-
-- Search colleges instantly
-- Apply advanced filters
-- Compare colleges side-by-side
-- View detailed placement and fee information
-- Save favourite colleges
-- Create an authenticated personal dashboard
-
-The application follows modern web development practices with a scalable architecture suitable for production deployment.
-
----
-
-# ✨ Features
-
-### 🔍 Smart College Search
-
-- Search colleges by name
-- Instant filtering
-- Server-side querying
-
-### 🎯 Advanced Filtering
-
-- State
-- College Type
-- Category
-- Rating
-- Maximum Fees
-- Sorting
-
-### 📄 Detailed College Profiles
-
-Each college includes:
-
-- Overview
-- Courses Offered
-- Placement Statistics
-- Fee Structure
-- Facilities
-- Highlights
-- Student Reviews
-
-### ⚖️ College Comparison
-
-Compare up to **three colleges simultaneously** with:
-
-- Fees
-- Placement
-- Ratings
-- Courses
-- Facilities
-
-### ❤️ Saved Colleges
-
-Authenticated users can:
-
-- Save favourite colleges
-- Remove saved colleges
-- Store college comparisons
-
-### 🔐 Authentication
-
-- Secure credential-based login
-- Registration
-- JWT sessions
-- Protected routes using NextAuth
-
-### 📱 Responsive Design
-
-Optimized for:
-
-- Desktop
-- Tablet
-- Mobile
-
----
-
-# 🛠 Tech Stack
-
-| Category | Technologies |
-|-----------|--------------|
-| Framework | Next.js 14 (App Router) |
-| Language | TypeScript |
-| UI | React |
-| Styling | Tailwind CSS |
-| Authentication | NextAuth.js |
-| Database | PostgreSQL (Neon) |
-| ORM | Prisma |
-| Validation | Zod |
-| Deployment | Vercel |
-
----
-
-# 📸 Screenshots
-
-> Add screenshots after deployment.
-
-### Home Page
-
-![Home](screenshots/home.png)
-
-### College Listing
-
-![Listing](screenshots/listing.png)
-
-### College Details
-
-![Details](screenshots/details.png)
-
-### Compare Colleges
-
-![Compare](screenshots/compare.png)
-
-### Saved Colleges
-
-![Saved](screenshots/saved.png)
-
----
-
-# 🚀 Quick Start
-
-## Prerequisites
-
-- Node.js 18+
-- PostgreSQL Database (Neon recommended)
-
----
-
-## Clone Repository
-
-```bash
-git clone <repository-url>
-cd college-discovery
-```
-
-Run the setup script:
-
-```bash
-chmod +x setup.sh
-./setup.sh
-```
-
-The script renames placeholder folders into valid Next.js dynamic routes.
-
----
-
-## Configure Environment Variables
-
-```bash
-cp .env.example .env.local
-```
-
-Update:
-
-```env
-DATABASE_URL="postgresql://..."
-NEXTAUTH_SECRET="generate using: openssl rand -base64 32"
-NEXTAUTH_URL="http://localhost:3000"
-```
-
----
-
-## Database Setup
-
-```bash
-npx prisma db push
-npm run db:seed
-```
-
-This creates:
-
-- Database schema
-- Demo colleges
-- Demo user
-
----
-
-## Run Development Server
-
-```bash
-npm run dev
-```
-
-Open:
-
-```
-http://localhost:3000
-```
-
-Demo account:
-
-```
-Email:
-demo@example.com
-
-Password:
-demo1234
-```
-
----
-
-# 🏗 Architecture
+# AdmitIQ
+
+**Indian college discovery built on sourced, verifiable data.** You can search programmes, fees, rankings and eligibility across institutions, compare them side by side, get explainable matches, and ask questions in plain language. Every figure shows where it came from and whether it has been checked.
+
+> **Deployment status:** the live URL (https://college-discovery-roan.vercel.app/) still serves **v1**. v2 lives on branch `admitiq-v2` and is not deployed yet; see [DEPLOYMENT.md](DEPLOYMENT.md).
+
+## What it does
+
+- **Discover:**
+  - Fuzzy search, typo-tolerant ("iit bombai" finds IIT Bombay).
+  - Filters for course, degree level, stream, state, city, annual budget, entrance exam, institution type and NIRF-ranked.
+  - Live facet counts and a mobile filter drawer.
+- **College profiles:**
+  - Programmes with fees per year, marked ≈ when estimated, plus the academic year and verification status.
+  - An eligibility checker, rankings scoped to their NIRF category, accreditation, placements, sources, and "report incorrect information".
+- **Courses and exams:** browse by specialisation or entrance exam, independent of any single college.
+- **Compare:** 2–4 institutions side by side, with unknowns shown as unknown.
+- **Match me:**
+  - A weighted score you can tune: course, budget, location, eligibility, type and NIRF.
+  - Each result comes with reasons, trade-offs, unknowns and a "coverage" figure, so you can see how much of the score rests on known data.
+- **Ask:**
+  - An assistant that answers only from the database.
+  - It keeps context for follow-ups ("cheaper ones", "compare the first two") and offers relaxations when nothing matches.
+- **Accounts (optional):** shortlist with application status and notes, saved comparisons, history, academic profile, data export and account deletion.
+- **Admin data desk:**
+  - Coverage dashboard, institution and programme editing, sources, report triage, a validated CSV importer with dry runs, and an audit log.
+  - A value can be marked **Verified** only with an official source.
+
+### What it deliberately does not do
+
+- It does not predict admission chances.
+- It shows no star ratings or reviews.
+- It never mixes ranking categories.
+- It never fills missing data with guesses.
+
+See [the methodology page](src/app/methodology/page.tsx) and [DATA_QUALITY_AUDIT.md](DATA_QUALITY_AUDIT.md).
 
 ## Stack
 
-| Layer | Technology |
-|-------|------------|
-| Framework | Next.js 14 App Router |
-| Language | TypeScript |
-| Styling | Tailwind CSS |
-| Database | PostgreSQL |
-| ORM | Prisma |
-| Authentication | NextAuth |
-| Deployment | Vercel + Neon |
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS · Prisma 5 + PostgreSQL (`pg_trgm`) · next-auth (credentials, JWT) · zod 4 · Vitest · optional Anthropic API (`claude-opus-5-5`).
 
----
+## Getting started
 
-## Architecture Decisions
+Requirements: Node 20+ and PostgreSQL 14+.
 
-### App Router + Server Components
-
-College listing and detail pages are rendered using Server Components for improved SEO and performance. Interactive components such as filters and compare functionality use Client Components.
-
----
-
-### API Routes
-
-REST APIs power:
-
-- College search
-- Authentication
-- Save functionality
-- Compare functionality
-
----
-
-### Compare Basket
-
-Uses **localStorage** for temporary comparison state.
-
----
-
-### Validation
-
-All requests are validated using **Zod**.
-
----
-
-### Database Optimization
-
-Frequently queried fields like ratings and placement statistics are denormalized for fast searching and sorting.
-
----
-
-# 📁 Project Structure
-
-```text
-college-discovery/
-├── prisma/
-│   ├── schema.prisma
-│   └── seed.ts
-│
-├── src/
-│   ├── app/
-│   ├── components/
-│   ├── hooks/
-│   ├── lib/
-│   ├── styles/
-│   └── types/
-│
-├── public/
-├── screenshots/
-├── package.json
-├── next.config.js
-├── tailwind.config.js
-└── tsconfig.json
+```powershell
+npm install
+Copy-Item .env.example .env
 ```
 
----
+Edit `.env`: set `DATABASE_URL` and `DIRECT_URL` to a local database, and set `NEXTAUTH_SECRET` (`openssl rand -base64 32`). Then:
 
-# 🗄 Database Model
-
-```
-User
- ├── SavedCollege
- ├── SavedComparison
- └── Review
-
-College
- ├── Course
- ├── PlacementStat
- ├── Review
- ├── CollegeHighlight
- └── CollegeFacility
+```powershell
+npx prisma migrate deploy
 ```
 
----
-
-## Design Choices
-
-- Fees stored as INR values
-- Placement packages stored as raw integers
-- Year-based placement statistics
-- Denormalized ratings for faster querying
-
----
-
-# 🌐 API Endpoints
-
-| Method | Endpoint | Description |
-|---------|----------|-------------|
-| GET | `/api/colleges` | Search & list colleges |
-| GET | `/api/colleges/:slug` | College details |
-| GET | `/api/compare` | Compare colleges |
-| POST | `/api/compare` | Save comparison |
-| GET | `/api/saved` | Get saved colleges |
-| POST | `/api/saved` | Save college |
-| DELETE | `/api/saved` | Remove saved college |
-| GET | `/api/saved/comparisons` | Saved comparisons |
-| DELETE | `/api/saved/comparisons` | Delete comparison |
-| POST | `/api/auth/register` | Register user |
-| ANY | `/api/auth/[...nextauth]` | NextAuth handler |
-
----
-
-# ☁ Deployment
-
-## Vercel
-
-1. Push repository to GitHub
-2. Import repository into Vercel
-3. Add environment variables
-
-```
-DATABASE_URL
-NEXTAUTH_SECRET
-NEXTAUTH_URL
-```
-
-4. Deploy
-
-Build Command:
-
-```bash
-npx prisma generate && next build
-```
-
----
-
-## Database
-
-Recommended:
-
-- Neon PostgreSQL
-
-After creating the database:
-
-```bash
-npx prisma db push
+```powershell
 npm run db:seed
 ```
 
----
-
-# 🧪 Seed Data
-
-Running
-
-```bash
-npm run db:seed
+```powershell
+npm run dev
 ```
 
-creates:
+On a **local** database, the seed creates the demo student `demo@example.com` with password `demo1234`. To create an admin, set `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` (at least 12 characters) and re-run the seed. The seed refuses to write to a non-local database unless `ALLOW_REMOTE_SEED=1`.
 
-- 20 Indian colleges
-- Engineering & Management institutes
-- Placement data
-- Courses
-- Facilities
-- Reviews
-- Highlights
+The assistant works without any API key. To let Claude handle criteria extraction and phrasing (billed to your Anthropic account), set `AI_PROVIDER=anthropic` and `ANTHROPIC_API_KEY`.
 
-Demo account:
+## Scripts
 
-```
-Email:
-demo@example.com
+| Script | Purpose |
+|---|---|
+| `npm run dev`, `npm run build`, `npm start` | Next.js |
+| `npm test` | All tests. Integration tests need a local `*_test` database (`TEST_DATABASE_URL`, default `postgresql://admitiq@localhost:5433/admitiq_test`), migrated and seeded. |
+| `npm run test:unit`, `npm run test:integration` | Each suite on its own |
+| `npm run typecheck`, `npm run lint` | Static checks |
+| `npm run db:migrate` | `prisma migrate deploy` |
+| `npm run db:seed` | Idempotent reference-data sync |
+| `npm run db:backup` | JSON export of every table to `backups/` |
 
-Password:
-demo1234
-```
+## API
 
----
+All responses use `{ data, meta? }` or `{ error: { code, message, details? } }`.
 
-# 🔮 Future Enhancements
+| Method | Path | Auth |
+|---|---|---|
+| GET | `/api/health` | — |
+| GET | `/api/colleges?q&stream&level&spec&state&city&type&exam&maxAnnualFee&maxTotalFee&ranked&sort&page&limit` | — |
+| GET | `/api/colleges/:slug`, `/api/suggest?q`, `/api/compare?ids=a,b` | — |
+| GET | `/api/courses`, `/api/courses/:key`, `/api/exams`, `/api/exams/:slug` | — |
+| POST | `/api/recommendations` | — |
+| POST | `/api/assistant/chat`; GET/DELETE `/api/assistant/conversations/:id` | owner (user or anonymous cookie) |
+| POST | `/api/reports`, `/api/auth/register` | — (rate-limited) |
+| GET/POST | `/api/me/shortlist`; PATCH/DELETE `/api/me/shortlist/:collegeId` | user |
+| GET/POST | `/api/me/comparisons`; DELETE `/api/me/comparisons/:id` | user |
+| GET/PUT | `/api/me/profile`; GET/DELETE `/api/me/history`; GET `/api/me/export`; GET/DELETE `/api/me` | user |
+| * | `/api/admin/{dashboard,colleges,colleges/:id,colleges/:id/programs,programs/:id,sources,reports,reports/:id,import,audit}` | admin |
 
-- AI-based College Recommendation Engine
-- Rank Predictor
-- User-generated Reviews
-- Discussion Forum
-- Email Verification
-- Cloudinary/Vercel Blob image uploads
-- Full-text PostgreSQL search
-- Admin Dashboard
-- Analytics Dashboard
+## Documentation
 
----
+| Document | Contents |
+|---|---|
+| [PROJECT_AUDIT.md](PROJECT_AUDIT.md) | Audit of v1: security, data fabrication, defects |
+| [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) | Phased plan and non-goals |
+| [ARCHITECTURE_OVERVIEW.md](ARCHITECTURE_OVERVIEW.md) | Layers, data model, flows, security boundaries |
+| [ARCHITECTURE_DECISIONS.md](ARCHITECTURE_DECISIONS.md) | ADRs |
+| [DATA_QUALITY_AUDIT.md](DATA_QUALITY_AUDIT.md) | Field-by-field data assessment and verification counts |
+| [RISK_REGISTER.md](RISK_REGISTER.md) | Risks and mitigations |
+| [TEST_REPORT.md](TEST_REPORT.md) | Test results, defects found, gaps |
+| [DEPLOYMENT.md](DEPLOYMENT.md) | Environment, production migration runbook, rollback |
+| [PROJECT_STATUS.md](PROJECT_STATUS.md) | Current status and owner actions |
 
-# 🤝 Contributing
+## Data sources and licensing
 
-Contributions are welcome.
+Reference data comes from official sources only: NIRF (Ministry of Education), exam bodies (jeeadv.ac.in, iimcat.ac.in) and institutions' own websites. Each source URL and retrieval date is recorded in `data_sources`. No aggregator sites are scraped. Legacy v1 values are kept but labelled **Unverified** until they are checked.
 
-1. Fork the repository
+## License
 
-2. Create a feature branch
-
-```bash
-git checkout -b feature-name
-```
-
-3. Commit changes
-
-```bash
-git commit -m "Add feature"
-```
-
-4. Push branch
-
-```bash
-git push origin feature-name
-```
-
-5. Open a Pull Request
-
----
-
-# 📄 License
-
-This project is licensed under the MIT License.
-
----
-
-# 👨‍💻 Developer
-
-**Devansh Singh Jamwal**
-
-- GitHub: https://github.com/DSJamwal2004
-- LinkedIn: https://www.linkedin.com/in/devansh-singh-jamwal-11044629b/
-- Live Demo: https://college-discovery-roan.vercel.app/
-
----
-
-⭐ If you found this project useful, consider giving it a star on GitHub!
+MIT

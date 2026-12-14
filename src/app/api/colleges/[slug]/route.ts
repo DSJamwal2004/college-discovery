@@ -1,54 +1,12 @@
-// src/app/api/colleges/[slug]/route.ts
-import { NextResponse } from "next/server";
-import { db } from "@/lib/db";
+import { ok, route, notFound, currentUser } from "@/server/http";
+import { getCollegeProfile } from "@/server/services/colleges";
+import { recordView } from "@/server/services/students";
 
-export async function GET(
-  _request: Request,
-  { params }: { params: { slug: string } }
-) {
-  try {
-    const college = await db.college.findUnique({
-      where: { slug: params.slug },
-      include: {
-        courses: {
-          orderBy: [{ degree: "asc" }, { name: "asc" }],
-        },
-        placementStats: {
-          orderBy: { year: "desc" },
-          take: 3,
-        },
-        reviews: {
-          orderBy: { createdAt: "desc" },
-          take: 10,
-          include: {
-            user: {
-              select: { id: true, name: true, image: true },
-            },
-          },
-        },
-        highlights: {
-          orderBy: { order: "asc" },
-        },
-        facilities: {
-          orderBy: { name: "asc" },
-        },
-        _count: {
-          select: { savedBy: true, reviews: true },
-        },
-      },
-    });
-
-    if (!college) {
-      return NextResponse.json({ error: "College not found" }, { status: 404 });
-    }
-
-    return NextResponse.json(college, {
-      headers: {
-        "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
-      },
-    });
-  } catch (error) {
-    console.error("[COLLEGE_DETAIL]", error);
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
-  }
-}
+export const GET = route<{ params: Promise<{ slug: string }> }>("colleges.get", async (_req, { params }) => {
+  const { slug } = await params;
+  const college = await getCollegeProfile(slug.slice(0, 100));
+  if (!college) throw notFound("College");
+  const user = await currentUser();
+  if (user) await recordView(user.id, college.id);
+  return ok(college);
+});
